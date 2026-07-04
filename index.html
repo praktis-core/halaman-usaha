@@ -1,0 +1,2284 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Halaman Usaha — Generator Landing Page</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<!-- JSZIP UNTUK EKSPOR FILE .ZIP -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<style>
+:root {
+  /* Dark Theme (Premium SaaS Defaults) */
+  --bg: #030712;
+  --panel: #0f172a;
+  --card: #1e293b;
+  --border: rgba(51, 65, 85, 0.6);
+  --text: #f8fafc;
+  --muted: #94a3b8;
+  --accent: #8b5cf6;
+  --accent-hover: #7c3aed;
+  --success: #10b981;
+  --info: #38bdf8;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+  --glass-bg: rgba(30, 41, 59, 0.5);
+  --glass-border: rgba(139, 92, 246, 0.15);
+  --ease-q: cubic-bezier(.22,1,.36,1);
+  --shadow: 0 8px 32px rgba(0,0,0,.4);
+}
+
+[data-theme="light"] {
+  --bg: #f8fafc;
+  --panel: #ffffff;
+  --card: #f1f5f9;
+  --border: #e2e8f0;
+  --text: #0f172a;
+  --muted: #64748b;
+  --glass-bg: rgba(255, 255, 255, 0.7);
+  --glass-border: rgba(139, 92, 246, 0.2);
+  --shadow: 0 8px 32px rgba(0,0,0,.1);
+}
+
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+
+/* Skala 90% Permanen */
+html{font-size:14.4px; -webkit-font-smoothing:antialiased; scrollbar-width: thin; scrollbar-color: var(--accent) transparent;}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);height:100vh;overflow:hidden; transition:background-color 0.3s ease, color 0.3s ease;}
+img{display:block;max-width:100%}
+button{font-family:inherit;cursor:pointer}
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-thumb { background: rgba(139,92,246,0.5); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+/* HEADER */
+.gen-header{height:60px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 1.5rem;background:var(--panel);flex-shrink:0;gap:1rem;flex-wrap:wrap; box-shadow: 0 4px 20px rgba(0,0,0,0.05); z-index:10; position:relative;}
+.gen-logo{font-family:'Inter',sans-serif;font-weight:800;font-size:1.1rem;letter-spacing:-.02em;display:flex;align-items:center;gap:.6rem;flex-shrink:0}
+.gen-logo::before{content:'HU';width:32px;height:32px;background:linear-gradient(135deg, var(--accent), var(--info));display:grid;place-items:center;font-size:.75rem;font-family:'Inter',sans-serif;color:#fff;font-weight:800;border-radius:10px; box-shadow: 0 4px 15px rgba(139,92,246,0.4);}
+.gen-logo span{font-size:.65rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-left:.3rem;font-weight:700; background:rgba(139,92,246,0.15); padding:3px 8px; border-radius:6px; color:var(--accent);}
+
+.gen-tpl-picker{display:flex;gap:4px;border:1px solid var(--border);border-radius:10px;overflow:hidden;flex-wrap:wrap; padding:3px; background:var(--card);}
+.gen-tpl{font-family:'Inter',sans-serif;font-weight:600; font-size:.7rem; padding:.4rem .85rem; background:transparent;color:var(--muted);border:none;border-radius:8px;transition:all 200ms;position:relative}
+.gen-tpl:hover{color:var(--text);background:var(--glass-bg)}
+.gen-tpl.active{background:var(--accent);color:#fff; box-shadow: 0 2px 10px rgba(139,92,246,0.3);}
+
+.gen-actions{display:flex;gap:.6rem;flex-shrink:0;flex-wrap:wrap; align-items:center;}
+.gen-btn{font-family:'Inter',sans-serif;font-weight:600;font-size:.7rem;padding:.55rem .9rem;border:1px solid var(--border);background:var(--glass-bg);color:var(--text);border-radius:10px;transition:all 200ms ease; display:inline-flex; align-items:center; gap:6px; cursor:pointer;}
+.gen-btn:hover:not(:disabled){border-color:var(--accent);color:var(--accent);background:rgba(139,92,246,0.05); transform:translateY(-1px);}
+.gen-btn:disabled{opacity:0.5; cursor:not-allowed;}
+.gen-btn--primary{background:linear-gradient(135deg, var(--accent), var(--accent-hover));border:none;color:#fff; box-shadow:0 4px 15px rgba(139,92,246,0.3);}
+.gen-btn--primary:hover:not(:disabled){box-shadow:0 6px 20px rgba(139,92,246,0.4); transform:translateY(-2px); color:#fff; border:none;}
+.gen-btn--success{background:linear-gradient(135deg, var(--success), #059669);border:none;color:#fff;box-shadow:0 4px 15px rgba(16,185,129,0.3);}
+.gen-btn--success:hover:not(:disabled){box-shadow:0 6px 20px rgba(16,185,129,0.4); color:#fff; border:none;}
+.gen-btn--info{background:linear-gradient(135deg, var(--info), #0284c7);border:none;color:#fff;box-shadow:0 4px 15px rgba(56,189,248,0.3);}
+.gen-btn--info:hover:not(:disabled){box-shadow:0 6px 20px rgba(56,189,248,0.4); color:#fff; border:none;}
+.gen-btn--warning{background:linear-gradient(135deg, var(--warning), #d97706);border:none;color:#fff;box-shadow:0 4px 15px rgba(245,158,11,0.3);}
+.gen-btn--warning:hover:not(:disabled){box-shadow:0 6px 20px rgba(245,158,11,0.4); color:#fff; border:none;}
+
+/* LAYOUT: Kolom kiri 260px, Kanan 620px */
+.gen-layout{display:grid;grid-template-columns:260px 1fr 620px;height:calc(100vh - 60px);gap:0;background:var(--bg)}
+
+/* TABS */
+.gen-tabs{border-right:1px solid var(--border);overflow-y:auto;background:var(--panel);padding:1rem .75rem;}
+.gen-tab{display:flex;width:100%;text-align:left;padding:.85rem 1rem;font-family:'Inter',sans-serif;font-weight:600;font-size:.75rem;color:var(--muted);border:1px solid transparent;background:none;border-radius:12px;transition:all 200ms;align-items:center;gap:.75rem;margin-bottom:6px;}
+.gen-tab:hover{color:var(--text);background:var(--card)}
+.gen-tab.active{color:var(--accent);background:rgba(139,92,246,0.1); border-color:var(--glass-border);}
+.gen-tab-num{font-size:.7rem; min-width:26px; height:26px; background:rgba(139,92,246,0.15); display:grid; place-items:center; border-radius:8px; color:var(--accent); font-weight:700; transition:all 200ms;}
+.gen-tab.active .gen-tab-num{background:var(--accent); color:#fff; box-shadow:0 0 12px rgba(139,92,246,0.5);}
+
+/* FORM AREA */
+.gen-form{overflow-y:auto;padding:1.5rem;background:var(--bg)}
+.form-panel{display:none;animation:fadeIn .3s ease; background:var(--card); border:1px solid var(--border); border-radius:16px; padding:1.5rem; box-shadow: inset 0 2px 10px rgba(0,0,0,0.02);}
+.form-panel.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.form-panel-head{margin-bottom:1.25rem;padding-bottom:1rem;border-bottom:1px solid var(--border)}
+.form-panel-title{font-family:'Inter',sans-serif;font-weight:800;font-size:1.1rem;letter-spacing:-.02em;margin-bottom:.2rem; color:var(--text); display:flex; align-items:center; gap:8px;}
+.form-panel-sub{font-size:.75rem;color:var(--muted);line-height:1.4}
+.form-group-label{font-family:'Inter',sans-serif;font-weight:700;font-size:.65rem;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);margin:1.5rem 0 .75rem;padding-bottom:.4rem;border-bottom:1px dashed var(--border)}
+.form-group-label:first-child{margin-top:0}
+.ff{margin-bottom:1rem}
+.ff label{display:block;font-size:.75rem;font-weight:600;color:var(--muted);margin-bottom:.4rem;line-height:1.4}
+.ff input,.ff textarea,.ff select{width:100%;padding:.7rem .9rem;background:var(--panel);border:1px solid var(--border);color:var(--text);font-family:'Inter',sans-serif;font-size:.8rem;border-radius:10px;transition:all 200ms;resize:vertical;line-height:1.5; box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);}
+.ff input:focus,.ff textarea:focus,.ff select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(139,92,246,0.2), inset 0 2px 4px rgba(0,0,0,0.05);}
+.ff textarea{min-height:60px}
+.ff input[type="color"]{padding:2px;height:40px;cursor:pointer; border-radius:10px;}
+.ff select{appearance:auto; cursor:pointer;}
+.ff select.media-type{margin-bottom:0}
+
+.ff .video-upload-input{display:none}
+.ff .video-upload-input.show{display:flex;flex-direction:column;gap:.5rem}
+.ff .video-upload-input input[type="file"]{padding:.4rem;background:var(--panel);border:1px dashed var(--border);color:var(--text);font-size:.7rem;width:100%;border-radius:8px; cursor:pointer;}
+.ff .video-upload-input .thumb-preview{width:100%;max-width:200px;border-radius:8px;border:1px solid var(--border);margin-top:.25rem; box-shadow: 0 4px 10px rgba(0,0,0,0.1);}
+.image-container{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+.image-container input[type="file"]{flex:1;min-width:120px;padding:.4rem;background:var(--panel);border:1px dashed var(--border);color:var(--text);font-size:.7rem;border-radius:8px; cursor:pointer;}
+.image-container input[type="text"]{flex:2;min-width:150px}
+.image-preview{width:44px;height:44px;object-fit:cover;border-radius:10px;border:1px solid var(--border);background:var(--panel);flex-shrink:0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);}
+.upload-size-warning{font-size:.65rem;color:var(--warning);margin-top:.25rem;display:none; font-weight:600;}
+.upload-size-warning.show{display:block}
+
+/* PREVIEW AREA */
+.gen-preview{border-left:1px solid var(--border);display:flex;flex-direction:column;background:var(--panel);overflow:hidden}
+.gen-preview-head{height:48px;border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 1rem;gap:.5rem;flex-shrink:0;background:var(--card)}
+.gen-ptab{font-family:'Inter',sans-serif;font-weight:600;font-size:.7rem;padding:.45rem .85rem;background:transparent;border:1px solid transparent;color:var(--muted);border-radius:8px;transition:all 200ms;margin-bottom:0}
+.gen-ptab.active{color:var(--accent); background:rgba(139,92,246,0.1); border-color:var(--glass-border);}
+.gen-ptab:hover:not(.active){color:var(--text); background:var(--glass-bg);}
+.gen-pstat{margin-left:auto;font-family:'Inter',sans-serif;font-weight:600;font-size:.65rem;color:var(--muted);transition:all .3s; background:var(--panel); padding:5px 12px; border-radius:14px; border:1px solid var(--border);}
+.gen-pstat.saved{color:var(--success); border-color:var(--success); background:rgba(16,185,129,0.1);}
+.gen-preview-body{flex:1;position:relative;overflow:hidden;background:#fff;}
+#previewFrame{width:100%;height:100%;border:none;background:#fff;display:block}
+#htmlView{position:absolute;inset:0;overflow:auto;padding:1.5rem;margin:0;font-family:monospace;font-size:.7rem;line-height:1.6;color:var(--text);background:var(--bg);white-space:pre;display:none;tab-size:2}
+
+/* MODALS */
+.privacy-modal{position:fixed;inset:0;z-index:10001;display:none;align-items:center;justify-content:center;pointer-events:none}
+.privacy-modal.show{display:flex}
+.privacy-modal .backdrop{position:absolute;inset:0;background:rgba(0,0,0,.75);backdrop-filter:blur(8px);pointer-events:auto}
+.privacy-modal .content{position:relative;max-width:680px;width:92%;max-height:85vh;background:var(--panel);border:1px solid var(--border);border-radius:24px;padding:2.5rem;overflow-y:auto;pointer-events:auto;box-shadow:var(--shadow)}
+.privacy-modal .content h2{font-family:'Inter',sans-serif;font-weight:800;font-size:1.6rem;letter-spacing:-.02em;margin-bottom:.5rem;color:var(--text); display:flex; align-items:center; gap:8px;}
+.privacy-modal .content .sub{font-size:.85rem;color:var(--muted);margin-bottom:2rem;padding-bottom:1rem;border-bottom:1px solid var(--border)}
+.privacy-modal .content h3{font-family:'Inter',sans-serif;font-weight:700;font-size:1.05rem;letter-spacing:-.015em;margin:1.5rem 0 .6rem;color:var(--text)}
+.privacy-modal .content p{font-size:.9rem;line-height:1.7;color:var(--muted);margin-bottom:.75rem}
+.privacy-modal .close-btn{position:sticky;top:0;float:right;background:none;border:none;color:var(--muted);font-size:2rem;cursor:pointer;transition:color 250ms;padding:0;line-height:1;z-index:2}
+.privacy-modal .close-btn:hover{color:var(--danger)}
+
+#aiModal .ff{margin-bottom:1.25rem}
+#aiStatus{min-height:1.5rem;margin-top:1rem;font-size:.85rem; font-weight:600;}
+
+/* ONBOARDING */
+.onboarding-overlay{position:fixed;inset:0;z-index:9999;pointer-events:none;display:none}
+.onboarding-overlay.show{display:block}
+.onboarding-backdrop{position:absolute;inset:0;background:rgba(0,0,0,.7);backdrop-filter:blur(4px);pointer-events:auto}
+.onboarding-highlight{position:absolute;border:2px solid var(--accent);border-radius:12px;box-shadow:0 0 0 9999px rgba(0,0,0,.5), 0 0 20px var(--accent);pointer-events:none;transition:all .4s var(--ease-q);z-index:1}
+.onboarding-tooltip{position:fixed;z-index:10000;background:var(--panel);border:1px solid var(--glass-border);border-radius:16px;padding:1.5rem;max-width:360px;color:var(--text);box-shadow:var(--shadow);pointer-events:auto;transition:all .4s var(--ease-q);display:none}
+.onboarding-tooltip.show{display:block}
+.onboarding-tooltip h3{font-family:'Inter',sans-serif;font-weight:800;font-size:1.1rem;letter-spacing:-.02em;margin-bottom:.5rem;color:var(--accent)}
+.onboarding-tooltip p{font-size:.85rem;line-height:1.6;color:var(--muted);margin-bottom:1.25rem}
+.onboarding-tooltip .step-indicator{font-family:'Inter',sans-serif;font-weight:700; font-size:.65rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:.75rem}
+.onboarding-tooltip .step-indicator span{color:var(--accent)}
+.onboarding-tooltip .actions{display:flex;gap:.75rem;align-items:center;justify-content:flex-end}
+.onboarding-tooltip .actions button{padding:.5rem 1rem;font-family:'Inter',sans-serif;font-weight:600;font-size:.7rem;border:1px solid var(--border);background:var(--glass-bg);color:var(--text);border-radius:8px;transition:all 250ms;cursor:pointer;}
+.onboarding-tooltip .actions button:hover{border-color:var(--accent);color:var(--accent);}
+.onboarding-tooltip .actions button.primary{background:linear-gradient(135deg, var(--accent), var(--accent-hover));border:none;color:#fff; box-shadow:0 4px 12px rgba(139,92,246,0.3);}
+.onboarding-tooltip .actions button.primary:hover{box-shadow:0 6px 16px rgba(139,92,246,0.4); transform:translateY(-1px); color:#fff;}
+
+.onboarding-trigger{position:fixed;bottom:1.5rem;right:1.5rem;z-index:100;background:linear-gradient(135deg, var(--accent), var(--accent-hover));color:#fff;border:none;padding:.75rem 1.25rem;font-family:'Inter',sans-serif;font-weight:700;font-size:.75rem;border-radius:12px;box-shadow:0 8px 25px rgba(139,92,246,0.4);transition:all 300ms;cursor:pointer; border:1px solid rgba(255,255,255,0.1); display:flex; align-items:center; gap:6px;}
+.onboarding-trigger:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(139,92,246,0.5)}
+
+/* RESPONSIVE */
+@media(max-width:1280px){
+  .gen-layout{grid-template-columns:260px 1fr 500px}
+}
+@media(max-width:1024px){
+  .gen-layout{grid-template-columns:260px 1fr;grid-template-rows:1fr 400px}
+  .gen-preview{grid-column:1/-1;border-left:none;border-top:1px solid var(--border)}
+}
+@media(max-width:768px){
+  .privacy-modal .content{padding:1.5rem;max-height:90vh}
+  .gen-header{padding:0 1rem;height:auto;gap:.5rem;padding-top:.6rem;padding-bottom:.6rem}
+  .gen-tpl-picker{order:3;width:100%;}
+  .gen-actions{gap:.3rem}
+  .gen-layout{grid-template-columns:1fr;height:auto}
+  .gen-tabs{display:flex;overflow-x:auto;border-right:none;border-bottom:1px solid var(--border);padding:.5rem}
+  .gen-tab{white-space:nowrap;margin-bottom:0; padding:.5rem .8rem;font-size:.65rem}
+  .gen-form{padding:1rem}
+  .form-panel{padding:1rem}
+  .gen-preview{height:500px;border-left:none;border-top:1px solid var(--border)}
+  .onboarding-tooltip{max-width:90vw;left:5vw!important;right:5vw!important;transform:none!important;}
+}
+</style>
+</head>
+<body>
+
+<header class="gen-header">
+  <div class="gen-logo">HALAMAN USAHA<span>UMKM Pro</span></div>
+  <div class="gen-tpl-picker" id="tplPicker">
+    <button class="gen-tpl active" data-tpl="forest">Forest</button>
+    <button class="gen-tpl" data-tpl="editorial">Editorial</button>
+    <button class="gen-tpl" data-tpl="mono">Mono</button>
+    <button class="gen-tpl" data-tpl="onyx">Onyx</button>
+    <button class="gen-tpl" data-tpl="minimal">Minimal</button>
+    <button class="gen-tpl" data-tpl="vibrant">Vibrant</button>
+  </div>
+  <div class="gen-actions">
+    <button class="gen-btn" id="themeBtn" onclick="toggleTheme()" title="Ganti Tema Gelap/Terang" style="font-size:1.1rem; padding: .3rem .6rem;">🌙</button>
+    <button class="gen-btn gen-btn--success" id="saveProject">💾 Simpan</button>
+    <button class="gen-btn gen-btn--info" id="loadProject">📂 Buka</button>
+    <button class="gen-btn" id="loadSample">Isi Contoh</button>
+    <button class="gen-btn" id="resetForm">Kosongkan</button>
+    <button class="gen-btn" id="aiGenerateBtn">🤖 Tulis Pakai AI</button>
+    <button class="gen-btn gen-btn--warning" id="importJsonBtn">📥 Paste Kode AI</button>
+    <button class="gen-btn gen-btn--primary" id="downloadHtml">📦 Export (.zip)</button>
+  </div>
+</header>
+
+<main class="gen-layout">
+  <nav class="gen-tabs" id="tabs"></nav>
+  <section class="gen-form" id="formArea"></section>
+  <aside class="gen-preview" id="previewArea">
+    <div class="gen-preview-head">
+      <button class="gen-ptab active" data-ptab="preview">Preview Halaman</button>
+      <button class="gen-ptab" data-ptab="html">Kode HTML</button>
+      <span class="gen-pstat" id="pstat">Ready</span>
+    </div>
+    <div class="gen-preview-body">
+      <iframe id="previewFrame" title="Preview"></iframe>
+      <pre id="htmlView"></pre>
+    </div>
+  </aside>
+</main>
+
+<button class="onboarding-trigger" id="onboardingTrigger">🎯 Panduan</button>
+
+<!-- AI MODAL (TULIS MANUAL) -->
+<div class="privacy-modal" id="aiModal">
+  <div class="backdrop" id="aiBackdrop"></div>
+  <div class="content" style="max-width:720px;">
+    <button class="close-btn" id="aiClose">&times;</button>
+    <h2>🤖 Generator Asisten AI</h2>
+    <div class="sub">Tulis deskripsi produk/jasa Anda, AI akan merangkaikan kata-kata jualan (*copywriting*) sekelas Profesional.</div>
+    <div class="ff">
+      <label>Produk / Jasa yang dijual</label>
+      <textarea id="aiProductDesc" rows="3" placeholder="Contoh: Sambal bawang kemasan rumahan, tanpa pengawet, pedas nendang."></textarea>
+    </div>
+    <div class="ff">
+      <label>Target Pembeli</label>
+      <input type="text" id="aiTargetAudience" placeholder="Contoh: Anak kos, ibu rumah tangga, pegawai kantoran" value="Anak kos, ibu rumah tangga, pegawai kantoran">
+    </div>
+    <div class="ff">
+      <label>Gaya Bahasa (Tone Jualan)</label>
+      <select id="aiTone">
+        <option value="persuasif dan hard selling (Jualan keras)">Promosi (Hard Selling)</option>
+        <option value="edukatif dan membantu (Soft selling)">Edukasi (Soft Selling)</option>
+        <option value="casual, ramah, dan akrab">Ramah & Santai</option>
+        <option value="profesional dan terpercaya">Profesional / B2B</option>
+      </select>
+    </div>
+    <div class="ff">
+      <label>Bagian yang ingin digenerate</label>
+      <select id="aiSection">
+        <option value="all">Satu Halaman Penuh (Semua)</option>
+        <option value="hero">Hero (Judul Utama & Tombol)</option>
+        <option value="pain">Masalah Pelanggan (Pain)</option>
+        <option value="solution">Solusi Produk Kita</option>
+        <option value="features">Fitur / Keunggulan</option>
+        <option value="pricing">Harga / Paket</option>
+        <option value="testimonials">Testimoni Palsu (Untuk Kerangka)</option>
+        <option value="faq">Tanya Jawab (FAQ)</option>
+      </select>
+    </div>
+    <div class="ff">
+      <label>API Key OpenAI / Groq (opsional untuk demo)</label>
+      <input type="password" id="aiApiKey" placeholder="sk-...">
+      <div style="font-size:.75rem; color:var(--muted); margin-top:.6rem; line-height:1.6; background:rgba(56,189,248,0.05); border:1px solid rgba(56,189,248,0.2); padding:10px; border-radius:8px;">
+        💡 <strong>TIPS:</strong> Agar AI bisa berpikir dan menulis untuk Anda, silakan dapatkan API Key 100% Gratis. Kami merekomendasikan <a href="https://console.groq.com/keys" target="_blank" style="color:var(--info); text-decoration:underline; font-weight:700;">Groq API</a> (super cepat) atau <a href="https://aistudio.google.com/app/apikeys" target="_blank" style="color:var(--info); text-decoration:underline; font-weight:700;">Google Gemini</a>. Jika tidak punya, sistem akan memberikan <em>dummy data</em>.
+      </div>
+    </div>
+    <div style="display:flex; gap:1rem; justify-content:flex-end; margin-top:1.5rem;">
+      <button class="gen-btn" id="aiCancel">Batal</button>
+      <button class="gen-btn gen-btn--primary" id="aiGenerateExec">🚀 Generate Sekarang</button>
+    </div>
+    <div id="aiStatus"></div>
+  </div>
+</div>
+
+<!-- IMPORT JSON MODAL (JALUR PINTAS) -->
+<div class="privacy-modal" id="importModal">
+  <div class="backdrop" id="importBackdrop"></div>
+  <div class="content" style="max-width:600px;">
+    <button class="close-btn" id="importClose">&times;</button>
+    <h2>📥 Paste Kode AI (Jalur Pintas)</h2>
+    
+    <div style="background: rgba(139,92,246,0.1); border: 1px solid var(--glass-border); padding: 12px; border-radius: 12px; margin-bottom: 1rem; margin-top: 1rem;">
+      <h3 style="font-size: 0.85rem; color: var(--accent); font-weight: 700; margin-bottom: 6px; display: flex; align-items: center; gap: 6px;">💡 Jalan Pintas (Copy-Paste ChatGPT)</h3>
+      <p style="font-size: 0.75rem; color: var(--muted); margin-bottom: 10px; line-height: 1.5;">Tidak usah pusing bikin kode. Klik tombol di bawah untuk meng-copy "Mantra Rahasia". Paste di ChatGPT, isi nama produk Anda, lalu Copy balasan ChatGPT dan Paste di kotak hitam bawah ini!</p>
+      <button id="copyPromptBtn" class="gen-btn" style="width: 100%; justify-content: center; border-color: var(--accent); color: var(--accent); background: rgba(139,92,246,0.05); transition: all 0.3s ease;">📋 Copy Prompt Master AI</button>
+    </div>
+
+    <div class="sub">Paste kode hasil balasan AI ke dalam kotak ini:</div>
+    <div class="ff">
+      <textarea id="importJsonText" rows="12" placeholder='{"version": "1.0", "template": "vibrant", "data": {...}}' style="font-family: monospace; font-size: 0.75rem; background: rgba(0,0,0,0.2); border-color:var(--border);"></textarea>
+    </div>
+    <div style="display:flex; gap:1rem; justify-content:flex-end; margin-top:1.5rem;">
+      <button class="gen-btn" id="importCancel">Batal</button>
+      <button class="gen-btn gen-btn--warning" id="importExec" style="font-size:0.8rem; padding:0.6rem 1.2rem; color:#fff;">✨ Sulap Jadi Website!</button>
+    </div>
+    <div id="importStatus" style="margin-top:1rem; font-size:0.85rem; font-weight:600;"></div>
+  </div>
+</div>
+
+<script>
+let data = {};
+let activeTab = 'brand';
+let activeTemplate = 'forest';
+let saveTimer = null;
+let previewTimer = null;
+
+function getPath(obj, path) { return path.split('.').reduce((o, k) => (o == null ? undefined : o[k]), obj); }
+function setPath(obj, path, val) { const keys = path.split('.'); const last = keys.pop(); const target = keys.reduce((o, k) => (o[k] = o[k] || {}), obj); target[last] = val; }
+function esc(s) { if (s == null) return ''; return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+function splitList(text) { return (text || '').split('\n').map(s => s.trim()).filter(Boolean); }
+
+const sampleData = {
+  brand:'SAMBAL EMAK',brandShort:'SE',tagline:'Sambal Rumahan Asli Tanpa Pengawet',
+  hero:{eyebrow:'SAMBAL KEMASAN NO. 1 DI INDONESIA',title:'Makan Nasi Putih Aja Udah Enak Kalau Pakai <em>Sambal Emak!</em>',sub:'Lupakan sambal pabrikan yang rasanya hambar dan penuh pengawet kimia. Sambal Emak diracik dari cabai segar pilihan dengan resep rahasia turun-temurun. Bikin selera makan nambah terus!',cta1:'Pesan Sekarang (Diskon 20%)',cta2:'Lihat Varian Rasa',statNum:'50k+',statUnit:'Botol',statDesc:'Terjual ke seluruh pelosok Indonesia sejak 2023. Pedasnya diakui pecinta pedas sejati!',meta1Num:'4.9/5',meta1Label:'Rating Pelanggan',meta2Num:'100%',meta2Label:'Tanpa Pengawet', bgVideoUrl:''},
+  pain:{intro:'Masalah klasik para pecinta pedas saat mau makan enak di rumah:',blocks:[
+    {num:'01 / Ribet',title:'Capek ngulek sambal sendiri?',body:'Mau makan enak tapi malas ke dapur untuk potong cabai dan ngulek sambal. Belum lagi bikin tangan panas dan mata perih. Nafsu makan jadi hilang duluan karena capek.',statNum:'85%',statLabel:'Orang malas ngulek sambal sendiri'},
+    {num:'02 / Hambar',title:'Beli sambal botol rasanya aneh?',body:'Pernah beli sambal kemasan di minimarket tapi rasanya lebih mirip saus tomat pedas? Aroma terasinya hilang, kurang nendang, dan rasanya dominan bahan pengawet.',statNum:'9/10',statLabel:'Kecewa dengan sambal pabrikan'}
+  ]},
+  solution:{intro:'Sambal Emak hadir sebagai pahlawan meja makan Anda setiap hari.',badLabel:'Tanpa Sambal Emak',badTitle:'Makan terasa hambar dan kurang berselera.',badStepsText:'Makan nasi lauk seadanya\nMau bikin sambal tapi capek repot\nBeli sambal sachet rasanya kurang pas\nNafsu makan jadi menurun\nUjung-ujungnya jajan boros di luar',goodLabel:'Dengan Sambal Emak',goodTitle:'Selera makan naik drastis, nambah nasi 3 kali!',goodStepsText:'Tinggal buka tutup botol dengan praktis\nAroma cabai segar & terasi langsung tercium\nMakan pakai lauk sederhana (telur/tempe) terasa mewah\nBebas pengawet, aman dikonsumsi keluarga tiap hari\nLebih hemat uang belanja bulanan'},
+  proof:{stats:[{num:'50,000+',unit:'',label:'Botol Terjual'},{num:'4.9',unit:'/5',label:'Rating Rasa'},{num:'5',unit:'',label:'Varian Sambal'},{num:'100%',unit:'',label:'Garansi Enak'}],logosText:'Bunda Ria\nKak Siska\nPak Budi\nKeluarga Cemara\nAnak Kos\nIbu Arisan'},
+  features:{eyebrow:'Kenapa Harus Sambal Emak?',headline:'Dibuat dengan cinta ibu, bukan dengan mesin pabrik.',body:'Kami menjaga kualitas dan kebersihan di setiap botolnya. Produksi dilakukan setiap hari untuk menjamin kesegaran saat sampai di tangan Anda.',items:[
+    {num:'01',title:'Cabai Segar Pilihan',desc:'Hanya menggunakan cabai rawit merah petik langsung dari petani lokal, bukan cabai layu atau cabai bubuk.',img:'cabai-rawit-merah-segar'},
+    {num:'02',title:'Tanpa Pengawet',desc:'Aman dikonsumsi anak-anak hingga orang tua. Kami menggunakan teknik sterilisasi alami dan minyak berkualitas.',img:'bahan-alami-organik'},
+    {num:'03',title:'Bumbu Melimpah',desc:'Potongan cumi, teri, atau ayamnya sangat melimpah. Bukan cuma jualan minyak dan ampas cabai saja.',img:'sambal-cumi-teri-melimpah'},
+    {num:'04',title:'Kemasan Anti Bocor',desc:'Disegel dengan aluminium foil super tebal. Dikirim ke luar pulau hingga pelosok dijamin aman tidak akan tumpah.',img:'kemasan-botol-segel'},
+    {num:'05',title:'Tahan Lama',desc:'Awet disimpan di suhu ruang hingga 1 bulan. Jika dimasukkan ke dalam kulkas bisa awet berbulan-bulan.',img:'tahan-lama-awet'},
+    {num:'06',title:'Banyak Pilihan Varian',desc:'Tersedia varian Sambal Bawang, Sambal Terasi, Sambal Cumi Pete, Sambal Teri, dan Sambal Ijo Padang.',img:'varian-rasa-sambal'}
+  ]},
+  compare:{intro:'Jangan salah pilih teman makan nasi Anda.',col0:'Fitur & Rasa',col1:'Sambal Pabrik/Minimarket',col2:'Sambal Emak',col3:'Bikin Sendiri di Dapur',rowsText:'Rasa Pedas|Standar (Kurang Nendang)|Sangat Pedas & Gurih|Tergantung Mood Bikinnya\nBahan Pengawet|Banyak Pengawet Kimia|100% Alami & Aman|Tanpa Pengawet\nKetahanan|1 Tahun (Karena Kimia)|1 Bulan (Suhu Ruang)|1 Hari (Cepat Basi)\nKepraktisan|Sangat Praktis|Sangat Praktis|Sangat Repot Ngulek\nHarga / Biaya|Murah|Sangat Terjangkau|Mahal (Beli Bahan) & Lama'},
+  urgency:{text:'Promo Spesial Diskon 20% + Bebas Ongkir se-Jawa berakhir <strong>HARI INI!</strong>',cta:'Ambil Promo Sekarang →'},
+  pricing:{intro:'Pilih paket stok lauk pedasmu. Semakin banyak, semakin hemat buat sebulan.',plans:[
+    {name:'Paket Icip',target:'Untuk yang baru mau coba-coba',price:'Rp 35.000',period:'per 1 botol',featuresText:'Bebas pilih 1 varian rasa\nBerat bersih 150gr\nPacking bubble wrap aman\nCocok untuk bekal anak kos',cta:'Beli 1 Botol'},
+    {name:'Paket Ketagihan',target:'Paling laris (Stok 1 Keluarga)',price:'Rp 99.000',period:'per 3 botol',featuresText:'Bebas pilih 3 varian rasa\nLebih hemat Rp 6.000\nGRATIS Ongkir khusus pulau Jawa\nGRATIS Buku Resep Rahasia Keluarga\nPacking dus tebal anti pecah',cta:'Ambil Promo 3 Botol'},
+    {name:'Paket Reseller',target:'Untuk dijual lagi (Pasti Untung)',price:'Rp 280.000',period:'per 10 botol',featuresText:'Bebas campur 10 varian rasa\nHarga distributor (Rp 28rb/botol)\nTanpa label (bisa pakai merk/logo sendiri)\nGRATIS Ongkir ke Seluruh Indonesia\nDiajari cara jualan via WhatsApp',cta:'Gabung Jadi Reseller'}
+  ]},
+  bonus:{intro:'Khusus pembelian Paket Ketagihan (3 Botol) hari ini, kami berikan bonus tambahan gratis:',items:[
+    {num:'01',name:'Ebook 20 Resep Masakan Simple',desc:'Kumpulan panduan masak kilat 10 menit untuk anak kos/ibu sibuk, yang makin enak kalau ditambah Sambal Emak.',value:'Rp 50.000'},
+    {num:'02',name:'Voucher Diskon Order Berikutnya',desc:'Voucher rahasia di dalam paket berupa potongan Rp 10.000 untuk pembelian selanjutnya tanpa minimum order.',value:'Rp 10.000'},
+    {num:'03',name:'Garansi Ganti Baru (Pecah/Rusak)',desc:'Jika botol pecah atau bocor saat pengiriman kurir ekspedisi, kami kirim ulang GRATIS tanpa ribet urus asuransi.',value:'Tak Ternilai'},
+    {num:'04',name:'Bungkus Kado & Kartu Ucapan',desc:'Mau dikirim untuk hadiah/hampers teman di luar kota? Kami sediakan box pita cantik secara cuma-cuma.',value:'Rp 15.000'}
+  ],total:'Rp 75.000',totalNote:'Semua bonus tambahan ini Anda dapatkan GRATIS 100% khusus order <strong>Paket 3 Botol</strong> hari ini.'},
+  testimonials:{eyebrow:'Apa kata pelanggan kami?',headline:'Lebih dari 50,000 orang sudah membuktikan pedasnya bikin nagih.',items:[
+    {name:'Bunda Rita',role:'Ibu Rumah Tangga',img:'ibu-rumah-tangga-senyum',quote:'"Anak dan suami suka banget! Sejak nyetok Sambal Emak, saya <em>nggak perlu capek ngulek lagi.</em> Makan telur dadar aja jadi kerasa mewah!"',detail:'Awalnya ragu beli sambal online karena takut basi di jalan. Ternyata packingnya super rapet dan aman. Rasanya fresh banget seperti baru diulek. Varian Sambal Cuminya juara, potongan cuminya besar-besar nggak pelit!',statNum:'3 Botol',statLabel:'Ludes dalam seminggu'},
+    {name:'Andi R.',role:'Anak Kos / Mahasiswa',img:'anak-muda-pria-santai',quote:'"Penyelamat akhir bulan! Cuma makan pakai mie instan ditambah Sambal Bawang Emak udah <em>nikmat banget dan keringetan.</em>"',detail:'Sering bingung mau makan apa pas akhir bulan. Sekarang selalu nyetok Sambal Emak di kosan. Enaknya dia tahan lama di suhu ruang, jadi nggak perlu pinjem kulkas ibu kos. Rasa pedasnya nendang banget!',statNum:'100%',statLabel:'Lebih irit uang makan bulanan'},
+    {name:'Siska V.',role:'Karyawati Kantoran',img:'wanita-kantoran-hijab',quote:'"Praktis banget dibawa buat bekal makan siang ke kantor. Temen-temen divisi pada <em>ikutan nitip order</em> karena seenak itu!"',detail:'Dulu sering diketawain bawa bekal nasi sama ikan asin doang. Pas istirahat saya buka Sambal Terasi Emak, wangi terasinya nyebar se-pantry kantor. Sekarang 5 temen kantor malah jadi langganan pesen lewat saya.',statNum:'5 Orang',statLabel:'Teman kantor ikutan order'}
+  ]},
+  faq:{eyebrow:'FAQ (Tanya Jawab)',headline:'Pertanyaan yang paling sering ditanyakan pelanggan.',sub:'Masih ragu mau order? Temukan jawabannya di bawah ini.',items:[
+    {q:'Apakah sambal ini pakai pengawet buatan?',a:'Sama sekali tidak! Kami menggunakan minyak kelapa sawit berkualitas tinggi dan garam sebagai pengawet alami, sehingga sangat aman dikonsumsi setiap hari oleh keluarga Anda.'},
+    {q:'Berapa lama umur simpan sambalnya?',a:'Dalam kondisi segel belum dibuka, tahan hingga 1 bulan di suhu ruangan. Setelah segel dibuka, tahan 1 minggu di suhu ruang, atau bisa tahan 1-2 bulan jika Anda menyimpannya di dalam kulkas.'},
+    {q:'Apakah pengiriman ke luar pulau (Sumatera/Papua) aman?',a:'Sangat aman! Setiap botol disegel ganda menggunakan aluminium foil tebal yang dipress mesin panas, lalu dilapisi bubble wrap berlapis-lapis, dan dimasukkan ke dalam dus keras tanpa ada biaya tambahan (Gratis).'},
+    {q:'Varian mana yang rasa pedasnya paling ekstrem?',a:'Sambal Bawang adalah varian dengan tingkat kepedasan level paling tinggi (Level Dewa). Sangat cocok untuk Anda pecinta pedas garis keras. Untuk yang level pedas sedang, bisa memilih Sambal Terasi atau Cumi.'},
+    {q:'Apakah potongan cumi dan terinya terasa?',a:'Tentu saja! Komitmen kami adalah memberikan lauk yang berlimpah. Kami menggunakan rasio komposisi daging (cumi/teri) yang lebih banyak dibandingkan cabainya, jadi Anda tidak akan merasa cuma makan ampas cabai saja.'},
+    {q:'Apakah bisa COD (Bayar di Tempat)?',a:'Bisa banget kak! Anda bisa klik tombol pesan sekarang, masukkan alamat, dan silakan bayar pakai uang tunai langsung ke kurir (JNT/SiCepat) saat paket sudah sampai dengan selamat di depan pintu rumah Anda.'},
+    {q:'Bagaimana kalau botol pecah atau isinya basi saat paket sampai?',a:'Garansi penuh dari kami! Anda cukup videokan paket saat dibuka (unboxing), kirimkan videonya ke WhatsApp admin kami, dan kami akan langsung mengirim ulang produk baru di hari yang sama. Bebas biaya ongkir 100%!'}
+  ]},
+  guarantee:{badge:'100%',badgeLabel:'Garansi Rasa',eyebrow:'Garansi Kepuasan Pelanggan',title:'Garansi Uang Kembali 100% Jika Tidak Enak!',body:'Kami sangat yakin dengan kualitas bahan dan racikan rasa Sambal Emak. Namun, jika lidah Anda merasa sambal kami rasanya tidak enak, hambar, atau basi saat sampai, cukup chat admin kami! Kami akan mengembalikan uang Anda secara penuh tanpa basa-basi! Risiko sepenuhnya ada di tangan kami, Anda tinggal menikmati makan enak.'},
+  fit:{intro:'Apakah Sambal Ini Cocok Untuk Anda?',yesLabel:'Sangat Cocok Untuk',yesTitle:'Anda yang suka makan enak tanpa mau repot di dapur.',yesText:'Pecinta makanan pedas sejati yang sulit cari sambal pas\nIbu rumah tangga yang sibuk bekerja & mengurus anak\nAnak kos yang ingin makan enak, praktis & hemat budget\nOrang yang suka travelling atau dinas luar kota (buat bekal)\nAnda yang bosen dengan rasa lauk pauk yang itu-itu saja\nKeluarga yang ingin sedia stok lauk darurat saat lapar tengah malam',noLabel:'Kurang Cocok Untuk',noTitle:'Mungkin produk ini bukan untuk Anda jika:',noText:'Anda sama sekali tidak kuat makan makanan pedas\nAnda sedang diet ketat dan dilarang makan yang berminyak\nAnda punya riwayat sakit asam lambung akut / pantangan dokter\nAnda lidahnya lebih terbiasa dengan makanan serba manis\nAnda tipe yang lebih suka & rajin ngulek sambal sendiri tiap hari'},
+  bridge:{eyebrow:'Jangan Tunda Lagi',title:'Amankan Stok Sambal Emak Anda Hari Ini Sebelum <em>Kehabisan!</em>',body:'Mohon maaf, produksi kami setiap harinya sangat dibatasi (Maksimal hanya 200 botol/hari) untuk selalu menjaga kualitas rasa dan kesegaran sambal. Jangan sampai Anda menyesal karena kehabisan stok varian rasa favorit Anda.',steps:[
+    {num:'01',title:'Pilih Paket Pedasmu',desc:'Silakan klik tombol beli, lalu pilih mau Paket Icip (1 botol), Ketagihan (3 botol), atau Reseller (10 botol).'},
+    {num:'02',title:'Isi Form Alamat',desc:'Isi form pemesanan dengan alamat lengkap rumah Anda. Anda juga bisa memilih metode pembayaran COD (Bayar di Tempat).'},
+    {num:'03',title:'Paket OTW ke Rumah',desc:'Tinggal duduk manis di rumah, kurir andalan kami akan mengantarkan paket sambal fresh ini langsung ke meja makan Anda.'}
+  ],cta:'Order Sekarang (Ambil Diskon 20%)',note:'Perhatian: Promo Gratis Ongkir ke Seluruh Jawa bisa kami tutup sewaktu-waktu jika kuota pengiriman harian sudah penuh.'},
+  images:{feature1:{file:'',url:''},feature2:{file:'',url:''},feature3:{file:'',url:''},feature4:{file:'',url:''},feature5:{file:'',url:''},feature6:{file:'',url:''},testimonial1:{file:'',url:''},testimonial2:{file:'',url:''},testimonial3:{file:'',url:''}},
+  style:{accent:'#b8a878',bg:'#0d1310',bgMid:'#1a2420',text:'#f4f4f4',headlineFont:'Montserrat',bodyFont:'Inter',textToChange:'',textColor:'#ff4444',mediaType:'image',videoUrl:'',videoFile:'',videoThumb:''},
+  seo:{title:'',description:'',image:{file:'',url:''},trackingCode:''}
+};
+
+const emptyData=JSON.parse(JSON.stringify(sampleData));
+emptyData.brand='NAMA BRAND';emptyData.brandShort='NB';emptyData.tagline='Tagline brand Anda di sini';
+emptyData.hero={eyebrow:'Eyebrow · Detail konteks',title:'Judul hero provokatif Anda di sini',sub:'Subjudul yang menjelaskan value proposition secara spesifik dengan angka dan klaim kontras.',cta1:'CTA Primer',cta1Url:'#',cta2:'CTA Sekunder',cta2Url:'#',statNum:'0',statUnit:'unit',statDesc:'Deskripsi statistik utama dengan sumber data.',meta1Num:'0',meta1Label:'Label Meta 1',meta2Num:'0',meta2Label:'Label Meta 2', bgVideoUrl:''};
+emptyData.pain={intro:'Intro pain blocks di sini.',blocks:[
+  {num:'01 / Label',title:'Judul pain block pertama.',body:'Deskripsi pain block pertama. Jelaskan masalah spesifik dengan konsekuensi nyata dan angka.',statNum:'0%',statLabel:'Label statistik pain 1'},
+  {num:'02 / Label',title:'Judul pain block kedua.',body:'Deskripsi pain block kedua. Jelaskan masalah spesifik dengan konsekuensi nyata dan angka.',statNum:'0%',statLabel:'Label statistik pain 2'}
+]};
+emptyData.solution={intro:'Intro solution contrast di sini.',badLabel:'Skenario A · Tanpa solusi',badTitle:'Judul skenario buruk.',badStepsText:'Langkah 1 skenario buruk\nLangkah 2 skenario buruk\nLangkah 3 skenario buruk\nLangkah 4 skenario buruk\nLangkah 5 skenario buruk',goodLabel:'Skenario B · Dengan solusi',goodTitle:'Judul skenario baik.',goodStepsText:'Langkah 1 skenario baik\nLangkah 2 skenario baik\nLangkah 3 skenario baik\nLangkah 4 skenario baik\nLangkah 5 skenario baik'};
+emptyData.proof={stats:[{num:'0',unit:'',label:'Stat 1'},{num:'0',unit:'',label:'Stat 2'},{num:'0',unit:'',label:'Stat 3'},{num:'0',unit:'',label:'Stat 4'}],logosText:'Klien 1\nKlien 2\nKlien 3\nKlien 4\nKlien 5\nKlien 6'};
+emptyData.features={eyebrow:'Eyebrow features',headline:'Headline features di sini.',body:'Deskripsi pendukung features di sini.',items:[
+  {num:'01',title:'Feature 1',desc:'Deskripsi feature 1.',img:'feature-1-keyword'},{num:'02',title:'Feature 2',desc:'Deskripsi feature 2.',img:'feature-2-keyword'},{num:'03',title:'Feature 3',desc:'Deskripsi feature 3.',img:'feature-3-keyword'},{num:'04',title:'Feature 4',desc:'Deskripsi feature 4.',img:'feature-4-keyword'},{num:'05',title:'Feature 5',desc:'Deskripsi feature 5.',img:'feature-5-keyword'},{num:'06',title:'Feature 6',desc:'Deskripsi feature 6.',img:'feature-6-keyword'}
+]};
+emptyData.compare={intro:'Intro compare table.',col0:'Opsi 1',col1:'Opsi 2',col2:'Brand Anda',col3:'Opsi 4',rowsText:'Kriteria 1|Val 1|Val 2|Val 3|Val 4\nKriteria 2|Val 1|Val 2|Val 3|Val 4\nKriteria 3|Val 1|Val 2|Val 3|Val 4\nKriteria 4|Val 1|Val 2|Val 3|Val 4\nKriteria 5|Val 1|Val 2|Val 3|Val 4\nKriteria 6|Val 1|Val 2|Val 3|Val 4'};
+emptyData.urgency={text:'Teks urgency di sini. <strong>Highlight</strong> angka.',cta:'CTA Urgency →'};
+emptyData.pricing={intro:'Intro pricing di sini.',plans:[
+  {name:'Plan 1',target:'Target plan 1',price:'Rp 0',period:'periode',featuresText:'Fitur 1\nFitur 2\nFitur 3',cta:'CTA Plan 1'},
+  {name:'Plan 2',target:'Target plan 2',price:'Rp 0',period:'periode',featuresText:'Fitur 1\nFitur 2\nFitur 3\nFitur 4',cta:'CTA Plan 2',ctaUrl:'#'},
+  {name:'Plan 3',target:'Target plan 3',price:'Rp 0',period:'periode',featuresText:'Fitur 1\nFitur 2\nFitur 3\nFitur 4',cta:'CTA Plan 3',ctaUrl:'#'}
+]};
+emptyData.bonus={intro:'Intro bonus di sini.',items:[
+  {num:'01',name:'Bonus 1',desc:'Deskripsi bonus 1.',value:'Rp 0'},{num:'02',name:'Bonus 2',desc:'Deskripsi bonus 2.',value:'Rp 0'},{num:'03',name:'Bonus 3',desc:'Deskripsi bonus 3.',value:'Rp 0'},{num:'04',name:'Bonus 4',desc:'Deskripsi bonus 4.',value:'Rp 0'}
+],total:'Rp 0',totalNote:'Catatan total bonus di sini.'};
+emptyData.testimonials={eyebrow:'Eyebrow testimonials',headline:'Headline testimonials di sini.',items:[
+  {name:'Klien 1',role:'Role · Perusahaan',img:'klien-1-keyword',quote:'"Quote testimonial 1 dengan <em>highlight</em>."',detail:'Detail testimonial 1.',statNum:'0',statLabel:'Label stat 1'},
+  {name:'Klien 2',role:'Role · Perusahaan',img:'klien-2-keyword',quote:'"Quote testimonial 2 dengan <em>highlight</em>."',detail:'Detail testimonial 2.',statNum:'0',statLabel:'Label stat 2'},
+  {name:'Klien 3',role:'Role · Perusahaan',img:'klien-3-keyword',quote:'"Quote testimonial 3 dengan <em>highlight</em>."',detail:'Detail testimonial 3.',statNum:'0',statLabel:'Label stat 3'}
+]};
+emptyData.faq={eyebrow:'Eyebrow FAQ',headline:'Headline FAQ.',sub:'Sub FAQ di sini.',items:[
+  {q:'Pertanyaan 1?',a:'Jawaban 1.'},{q:'Pertanyaan 2?',a:'Jawaban 2.'},{q:'Pertanyaan 3?',a:'Jawaban 3.'},{q:'Pertanyaan 4?',a:'Jawaban 4.'},{q:'Pertanyaan 5?',a:'Jawaban 5.'},{q:'Pertanyaan 6?',a:'Jawaban 6.'},{q:'Pertanyaan 7?',a:'Jawaban 7.'}
+]};
+emptyData.guarantee={badge:'100%',badgeLabel:'Uang Kembali',eyebrow:'Eyebrow guarantee',title:'Judul guarantee di sini.',body:'Body guarantee di sini.'};
+emptyData.fit={intro:'Intro cocok/tidak di sini.',yesLabel:'Cocok untuk',yesTitle:'Judul cocok.',yesText:'Item cocok 1\nItem cocok 2\nItem cocok 3\nItem cocok 4\nItem cocok 5\nItem cocok 6\nItem cocok 7',noLabel:'Tidak cocok untuk',noTitle:'Judul tidak cocok.',noText:'Item tidak cocok 1\nItem tidak cocok 2\nItem tidak cocok 3\nItem tidak cocok 4\nItem tidak cocok 5\nItem tidak cocok 6'};
+emptyData.bridge={eyebrow:'Eyebrow bridge',title:'Judul bridge di sini.',body:'Body bridge di sini.',steps:[
+  {num:'01',title:'Step 1',desc:'Deskripsi step 1.'},{num:'02',title:'Step 2',desc:'Deskripsi step 2.'},{num:'03',title:'Step 3',desc:'Deskripsi step 3.'}
+],cta:'CTA Bridge',ctaUrl:'#',note:'Note bridge di sini.'};
+emptyData.images=JSON.parse(JSON.stringify(sampleData.images));
+emptyData.style=JSON.parse(JSON.stringify(sampleData.style));
+emptyData.seo={title:'',description:'',image:{file:'',url:''},trackingCode:''};
+
+data = JSON.parse(JSON.stringify(sampleData));
+
+// ============================================================
+// BASE CSS & TEMPLATES
+// ============================================================
+const baseCss = `
+:root{
+  --bg:#0d1310;--bg-rgb:13,19,16;
+  --bg-mid:#1a2420;--bg-mid-rgb:26,36,32;
+  --bg-light:#2a3a34;
+  --text:#f4f4f4;--text-rgb:244,244,244;
+  --accent:#b8a878;--accent-rgb:184,168,120;
+  --headline-font:'Montserrat',sans-serif;
+  --body-font:'Inter',sans-serif;
+  --mono-font:'IBM Plex Mono',monospace;
+  --border-w:1px;
+  --btn-radius:0;
+  --hero-grid-overlay:grid;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+body{font-family:var(--body-font);background:var(--bg);color:var(--text);font-weight:400;line-height:1.6;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+::selection{background:var(--accent);color:var(--bg)}
+.eyebrow{display:inline-block;font-family:var(--mono-font);font-size:.7rem;text-transform:uppercase;letter-spacing:.25em;color:var(--accent);opacity:0;transform:translateY(16px);transition:opacity 600ms cubic-bezier(.22,1,.36,1),transform 600ms cubic-bezier(.22,1,.36,1)}
+.is-in .eyebrow{opacity:1;transform:none;transition-delay:100ms}
+.eyebrow::after{content:'';display:inline-block;width:0;height:1px;margin-left:.75rem;vertical-align:middle;background:currentColor;transition:width 800ms cubic-bezier(.22,1,.36,1) 400ms}
+.is-in .eyebrow::after{width:2rem}
+.headline{font-family:var(--headline-font);font-weight:900;letter-spacing:-.02em;line-height:.95;color:var(--text)}
+.headline-enter{opacity:0;transform:translateY(40px);transition:opacity 1200ms cubic-bezier(.22,1,.36,1),transform 1200ms cubic-bezier(.22,1,.36,1)}
+.is-in .headline-enter{opacity:1;transform:none;transition-delay:200ms}
+.section{padding:5rem 2rem;position:relative}
+@media(max-width:768px){.section{padding:4rem 1.5rem}}
+.container{max-width:1280px;margin:0 auto}
+.container--narrow{max-width:800px}
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1.25rem 2rem;background:rgba(var(--bg-rgb),.8);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid rgba(var(--text-rgb),.06);display:flex;align-items:center;justify-content:space-between;transition:padding 400ms cubic-bezier(.22,1,.36,1)}
+.nav.scrolled{padding:.8rem 2rem}
+.nav__logo{font-family:var(--headline-font);font-weight:900;font-size:.9rem;letter-spacing:.02em;display:flex;align-items:center;gap:.6rem}
+.nav__logo-mark{width:26px;height:26px;border:1.5px solid var(--accent);display:grid;place-items:center;font-size:.6rem;font-family:var(--mono-font);color:var(--accent);font-weight:500}
+.nav__links{display:flex;gap:2rem;font-family:var(--mono-font);font-size:.7rem;text-transform:uppercase;letter-spacing:.15em}
+.nav__links a{opacity:.7;transition:opacity 300ms}
+.nav__links a:hover{opacity:1}
+.nav__cta{font-family:var(--mono-font);font-size:.7rem;text-transform:uppercase;letter-spacing:.12em;padding:.6rem 1.2rem;border:1px solid var(--text);background:transparent;color:var(--text);transition:all 300ms cubic-bezier(.4,0,.2,1)}
+.nav__cta:hover{background:var(--text);color:var(--bg)}
+@media(max-width:768px){.nav__links{display:none}.nav{padding:1rem 1.25rem}}
+.hero{min-height:90vh;padding:7rem 2rem 4rem;background:linear-gradient(180deg,var(--bg) 0%,var(--bg-mid) 100%);display:flex;align-items:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(var(--text-rgb),.025) 1px,transparent 1px),linear-gradient(90deg,rgba(var(--text-rgb),.025) 1px,transparent 1px);background-size:60px 60px;pointer-events:none;mask-image:radial-gradient(ellipse at center,black 30%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse at center,black 30%,transparent 75%); z-index:1;}
+.hero__grid{display:grid;grid-template-columns:1.5fr 1fr;gap:3rem;max-width:1280px;margin:0 auto;width:100%;align-items:center;position:relative;z-index:2}
+.hero__title{font-family:var(--headline-font);font-weight:900;font-size:clamp(2rem,5vw,3.8rem);letter-spacing:-.025em;line-height:.95;margin:1.25rem 0 1.5rem}
+.hero__title em{font-style:normal;color:var(--accent);position:relative}
+.hero__title em::after{content:'';position:absolute;left:0;right:0;bottom:-.05em;height:.06em;background:var(--accent);opacity:.35}
+.hero__sub{font-size:1rem;line-height:1.6;max-width:35rem;color:rgba(var(--text-rgb),.75);margin-bottom:2rem}
+.hero__ctas{display:flex;gap:1rem;flex-wrap:wrap}
+.btn{font-family:var(--mono-font);font-size:.75rem;text-transform:uppercase;letter-spacing:.12em;padding:1rem 1.6rem;border:var(--border-w) solid var(--text);background:transparent;color:var(--text);transition:all 400ms cubic-bezier(.4,0,.2,1);cursor:pointer;display:inline-flex;align-items:center;gap:.5rem;border-radius:var(--btn-radius)}
+.btn--primary{background:var(--text);color:var(--bg)}
+.btn--primary:hover{background:var(--accent);border-color:var(--accent)}
+.btn--ghost:hover{background:rgba(var(--text-rgb),.06)}
+.btn__arrow{transition:transform 400ms cubic-bezier(.4,0,.2,1);display:inline-block}
+.btn:hover .btn__arrow{transform:translateX(4px)}
+.hero__panel{border:1px solid rgba(var(--text-rgb),.08);padding:2rem;background:rgba(var(--bg-mid-rgb),.5);backdrop-filter:blur(10px)}
+.hero__panel-label{font-family:var(--mono-font);font-size:.65rem;text-transform:uppercase;letter-spacing:.25em;color:var(--accent);margin-bottom:1.2rem}
+.hero__stat{font-family:var(--headline-font);font-weight:900;font-size:3.5rem;line-height:1;letter-spacing:-.03em;margin-bottom:.5rem;display:flex;align-items:baseline;gap:.3rem}
+.hero__stat-unit{font-size:.3em;color:var(--accent);font-family:var(--mono-font);text-transform:uppercase;letter-spacing:.12em;font-weight:500}
+.hero__stat-desc{font-size:.85rem;color:rgba(var(--text-rgb),.6);line-height:1.5;margin-bottom:1.5rem;padding-bottom:1.5rem;border-bottom:1px solid rgba(var(--text-rgb),.08)}
+.hero__panel-meta{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+.hero__panel-meta-item{font-family:var(--mono-font);font-size:.65rem;text-transform:uppercase;letter-spacing:.1em;color:rgba(var(--text-rgb),.45);line-height:1.4}
+.hero__panel-meta-item strong{display:block;font-family:var(--headline-font);font-size:1.25rem;color:var(--text);margin-top:.4rem;letter-spacing:-.02em;font-weight:900}
+.hero__eyebrow,.hero__title,.hero__sub,.hero__ctas,.hero__panel{opacity:0;transform:translateY(40px);transition:opacity 1000ms cubic-bezier(.22,1,.36,1),transform 1000ms cubic-bezier(.22,1,.36,1)}
+.hero.is-in .hero__eyebrow{opacity:1;transform:none;transition-delay:0ms}
+.hero.is-in .hero__title{opacity:1;transform:none;transition-delay:150ms}
+.hero.is-in .hero__sub{opacity:1;transform:none;transition-delay:300ms}
+.hero.is-in .hero__ctas{opacity:1;transform:none;transition-delay:450ms}
+.hero.is-in .hero__panel{opacity:1;transform:none;transition-delay:600ms}
+@media(max-width:968px){.hero__grid{grid-template-columns:1fr;gap:2.5rem}.hero__panel{display:none}.hero{padding:6rem 1.5rem 3rem}}
+.pain{background:var(--bg)}
+.pain__intro{max-width:800px;margin:0 auto 4rem;text-align:center}
+.pain__intro .headline{font-size:clamp(1.8rem,4vw,3rem);margin-top:1.2rem}
+.pain__pair{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+.pain__card{border:1px solid rgba(var(--text-rgb),.08);padding:2.5rem;background:var(--bg-mid);position:relative;min-height:24rem;display:flex;flex-direction:column}
+.pain__card-num{font-family:var(--mono-font);font-size:.7rem;letter-spacing:.25em;color:var(--accent);margin-bottom:1.5rem}
+.pain__card-title{font-family:var(--headline-font);font-weight:900;font-size:1.4rem;letter-spacing:-.02em;line-height:1.15;margin-bottom:1.2rem}
+.pain__card-body{font-size:.95rem;color:rgba(var(--text-rgb),.68);line-height:1.6;margin-bottom:auto}
+.pain__card-stat{margin-top:2rem;padding-top:1.5rem;border-top:1px solid rgba(var(--text-rgb),.08);display:flex;align-items:baseline;gap:.8rem}
+.pain__card-stat-num{font-family:var(--headline-font);font-weight:900;font-size:2rem;letter-spacing:-.025em;color:var(--accent);line-height:1}
+.pain__card-stat-label{font-size:.8rem;color:rgba(var(--text-rgb),.5);font-family:var(--mono-font);text-transform:uppercase;letter-spacing:.08em;line-height:1.4}
+@media(max-width:768px){.pain__pair{grid-template-columns:1fr}.pain__card{padding:2rem;min-height:auto}}
+.solution{background:var(--bg-mid)}
+.solution__head{text-align:center;margin-bottom:3.5rem;max-width:800px;margin-left:auto;margin-right:auto}
+.solution__head .headline{font-size:clamp(1.8rem,4vw,3rem);margin-top:1.2rem}
+.solution__grid{display:grid;grid-template-columns:1fr 1fr;gap:0;max-width:1100px;margin:0 auto;border:1px solid rgba(var(--text-rgb),.08)}
+.solution__col{padding:2.5rem;position:relative}
+.solution__col--bad{background:var(--bg);border-right:1px solid rgba(var(--text-rgb),.08)}
+.solution__col--good{background:var(--bg-mid)}
+.solution__col-label{font-family:var(--mono-font);font-size:.68rem;text-transform:uppercase;letter-spacing:.2em;margin-bottom:1.5rem;padding-bottom:1rem;border-bottom:1px solid rgba(var(--text-rgb),.08)}
+.solution__col-label--bad{color:rgba(var(--text-rgb),.42)}
+.solution__col-label--good{color:var(--accent)}
+.solution__col-title{font-family:var(--headline-font);font-weight:900;font-size:1.25rem;letter-spacing:-.02em;margin-bottom:1.5rem;line-height:1.2}
+.solution__timeline{list-style:none;counter-reset:step}
+.solution__timeline li{padding:1rem 0;border-bottom:1px solid rgba(var(--text-rgb),.06);display:grid;grid-template-columns:2rem 1fr;gap:.8rem;font-size:.9rem;line-height:1.5;color:rgba(var(--text-rgb),.78);counter-increment:step}
+.solution__timeline li:last-child{border-bottom:none}
+.solution__timeline li::before{content:counter(step,decimal-leading-zero);font-family:var(--mono-font);font-size:.7rem;color:var(--accent);padding-top:.1rem;letter-spacing:.1em}
+@media(max-width:768px){.solution__grid{grid-template-columns:1fr}.solution__col--bad{border-right:none;border-bottom:1px solid rgba(var(--text-rgb),.08)}.solution__col{padding:2rem}}
+.proof{background:var(--bg);border-top:1px solid rgba(var(--text-rgb),.06);border-bottom:1px solid rgba(var(--text-rgb),.06);padding:4rem 2rem}
+.proof__grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;max-width:1280px;margin:0 auto}
+.proof__item{text-align:center;padding:1.5rem;border-right:1px solid rgba(var(--text-rgb),.06)}
+.proof__item:last-child{border-right:none}
+.proof__num{font-family:var(--headline-font);font-weight:900;font-size:2.5rem;letter-spacing:-.03em;line-height:1;margin-bottom:.6rem;color:var(--text)}
+.proof__num span{color:var(--accent);font-size:.5em;font-family:var(--mono-font);text-transform:uppercase;letter-spacing:.1em;margin-left:.15em;font-weight:500}
+.proof__label{font-family:var(--mono-font);font-size:.7rem;text-transform:uppercase;letter-spacing:.15em;color:rgba(var(--text-rgb),.5)}
+@media(max-width:768px){.proof__grid{grid-template-columns:1fr 1fr}.proof__item:nth-child(2){border-right:none}.proof__item:nth-child(1),.proof__item:nth-child(2){border-bottom:1px solid rgba(var(--text-rgb),.06)}.proof__num{font-size:2rem}}
+.proof__logos{margin-top:3rem;max-width:1100px;margin-left:auto;margin-right:auto;display:grid;grid-template-columns:repeat(6,1fr);gap:2rem;align-items:center;padding-top:2.5rem;border-top:1px solid rgba(var(--text-rgb),.06)}
+.proof__logo{font-family:var(--headline-font);font-weight:800;font-size:.85rem;text-align:center;letter-spacing:.05em;color:rgba(var(--text-rgb),.35);transition:color 400ms}
+.proof__logo:hover{color:var(--text)}
+@media(max-width:768px){.proof__logos{grid-template-columns:repeat(3,1fr);gap:1.5rem}}
+.features{background:var(--bg)}
+.features__sticky-pair{display:grid;grid-template-columns:1fr 1fr;gap:3rem;max-width:1280px;margin:0 auto;align-items:start}
+.features__left{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;padding:2rem 0}
+.features__left .eyebrow{margin-bottom:1.5rem}
+.features__left .headline{font-size:clamp(1.8rem,4vw,3rem);margin-bottom:1.5rem}
+.features__left p{font-size:1rem;color:rgba(var(--text-rgb),.68);max-width:28rem;line-height:1.6}
+.features__list{display:flex;flex-direction:column}
+.feat-item{padding:2rem 0;border-bottom:1px solid rgba(var(--text-rgb),.08);position:relative;cursor:pointer;display:block}
+.feat-item:first-child{padding-top:0}
+.feat-item:last-child{border-bottom:none}
+.feat-item__head{display:flex;align-items:baseline;gap:1.2rem;margin-bottom:1rem}
+.feat-item__num{font-family:var(--mono-font);font-size:.7rem;letter-spacing:.2em;color:var(--accent)}
+.feat-item__title{font-family:var(--headline-font);font-weight:900;font-size:1.3rem;letter-spacing:-.02em;line-height:1.15;transition:color 400ms cubic-bezier(.22,1,.36,1)}
+.feat-item:hover .feat-item__title,.feat-item.is-expanded .feat-item__title{color:var(--accent)}
+.feat-item__desc-wrap{position:relative;min-height:auto;transition:min-height .4s ease}
+.feat-item:hover .feat-item__desc-wrap,.feat-item.is-expanded .feat-item__desc-wrap{min-height:200px}
+.feat-item__desc{font-size:.95rem;line-height:1.6;color:rgba(var(--text-rgb),.7);transition:opacity .35s ease;max-width:30rem}
+.feat-item:hover .feat-item__desc,.feat-item.is-expanded .feat-item__desc{opacity:0}
+.feat-item__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.05);filter:grayscale(40%) brightness(.65);transition:opacity .4s ease,transform .6s cubic-bezier(.16,1,.3,1)}
+.feat-item:hover .feat-item__img,.feat-item.is-expanded .feat-item__img{opacity:1;transform:scale(1)}
+@media(max-width:968px){.features__sticky-pair{grid-template-columns:1fr;gap:2rem}.features__left{position:static;height:auto;padding:0 0 1.5rem}.feat-item__desc-wrap{min-height:auto!important}.feat-item__img{display:none}}
+.compare{background:var(--bg-mid)}
+.compare__head{text-align:center;margin-bottom:3.5rem;max-width:800px;margin-left:auto;margin-right:auto}
+.compare__head .headline{font-size:clamp(1.8rem,4vw,3rem);margin-top:1.2rem}
+.compare__table-wrap{max-width:1100px;margin:0 auto;border:1px solid rgba(var(--text-rgb),.08);overflow-x:auto}
+.compare__table{width:100%;border-collapse:collapse;font-size:.9rem;min-width:800px}
+.compare__table th,.compare__table td{padding:1rem 1.2rem;text-align:center;border-bottom:1px solid rgba(var(--text-rgb),.06)}
+.compare__table th{font-family:var(--headline-font);font-weight:900;font-size:.85rem;background:var(--bg);padding:1.25rem 1.2rem}
+.compare__table th.featured{color:var(--accent);border-bottom:2px solid var(--accent)}
+.compare__table td:first-child{text-align:left;font-family:var(--mono-font);font-size:.75rem;text-transform:uppercase;letter-spacing:.1em;color:rgba(var(--text-rgb),.7);background:rgba(var(--bg-rgb),.4)}
+.compare__table td.featured{background:rgba(var(--accent-rgb),.05)}
+.urgency{position:fixed;bottom:0;left:0;right:0;background:var(--bg);border-top:1px solid var(--accent);padding:1rem 2rem;z-index:90;transform:translateY(100%);transition:transform 600ms cubic-bezier(.16,1,.3,1)}
+.urgency.show{transform:translateY(0)}
+.urgency__inner{max-width:1280px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:1.5rem;flex-wrap:wrap}
+.urgency__left{display:flex;align-items:center;gap:1.2rem}
+.urgency__pulse{width:8px;height:8px;border-radius:50%;background:var(--accent);position:relative}
+.urgency__pulse::after{content:'';position:absolute;inset:-4px;border-radius:50%;border:1px solid var(--accent);animation:pulse-ring 2s ease-out infinite}
+@keyframes pulse-ring{0%{transform:scale(.8);opacity:1}100%{transform:scale(2.6);opacity:0}}
+.urgency__text{font-family:var(--mono-font);font-size:.75rem;text-transform:uppercase;letter-spacing:.1em;color:rgba(var(--text-rgb),.82)}
+.urgency__text strong{color:var(--accent)}
+.urgency__progress{width:140px;height:3px;background:rgba(var(--text-rgb),.1);position:relative}
+.urgency__progress-fill{position:absolute;left:0;top:0;bottom:0;width:65%;background:var(--accent)}
+.urgency__cta{font-family:var(--mono-font);font-size:.7rem;text-transform:uppercase;letter-spacing:.12em;padding:.6rem 1.2rem;background:var(--accent);color:var(--bg);font-weight:500;transition:all 300ms}
+.urgency__cta:hover{background:var(--text)}
+@media(max-width:768px){.urgency{padding:.8rem 1rem}.urgency__progress{display:none}.urgency__text{font-size:.65rem}}
+.pricing{background:var(--bg)}
+.pricing__head{text-align:center;margin-bottom:3.5rem;max-width:800px;margin-left:auto;margin-right:auto}
+.pricing__head .headline{font-size:clamp(1.8rem,4vw,3rem);margin-top:1.2rem}
+.pricing__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;max-width:1100px;margin:0 auto}
+.price-card{border:1px solid rgba(var(--text-rgb),.08);padding:2.5rem 2rem;background:var(--bg-mid);display:flex;flex-direction:column;position:relative;transition:border-color 400ms,transform 400ms}
+.price-card:hover{border-color:rgba(var(--text-rgb),.2);transform:translateY(-4px)}
+.price-card--featured{border-color:var(--accent);background:var(--bg-light)}
+.price-card__badge{position:absolute;top:0;right:1.5rem;transform:translateY(-50%);background:var(--accent);color:var(--bg);font-family:var(--mono-font);font-size:.6rem;letter-spacing:.2em;padding:.4rem .8rem;font-weight:500}
+.price-card__name{font-family:var(--mono-font);font-size:.7rem;text-transform:uppercase;letter-spacing:.25em;color:var(--accent);margin-bottom:1.2rem}
+.price-card__target{font-size:.8rem;color:rgba(var(--text-rgb),.5);margin-bottom:1.5rem;padding-bottom:1.5rem;border-bottom:1px solid rgba(var(--text-rgb),.08);font-family:var(--mono-font);text-transform:uppercase;letter-spacing:.1em;line-height:1.4}
+.price-card__price{font-family:var(--headline-font);font-weight:900;font-size:2.4rem;letter-spacing:-.03em;line-height:1;margin-bottom:.4rem}
+.price-card__price-period{font-size:.8rem;color:rgba(var(--text-rgb),.5);margin-bottom:2rem;font-family:var(--mono-font);text-transform:uppercase;letter-spacing:.1em}
+.price-card__list{list-style:none;margin-bottom:2rem;flex:1}
+.price-card__list li{padding:.6rem 0;border-bottom:1px solid rgba(var(--text-rgb),.06);font-size:.9rem;display:grid;grid-template-columns:1.2rem 1fr;gap:.5rem;align-items:start;color:rgba(var(--text-rgb),.85);line-height:1.4}
+.price-card__list li:last-child{border-bottom:none}
+.price-card__list li::before{content:'+';color:var(--accent);font-family:var(--mono-font)}
+.price-card__cta{width:100%;text-align:center;padding:1rem;border:1px solid var(--text);background:transparent;color:var(--text);font-family:var(--mono-font);font-size:.7rem;text-transform:uppercase;letter-spacing:.12em;cursor:pointer;transition:all 300ms cubic-bezier(.4,0,.2,1)}
+.price-card__cta:hover{background:var(--text);color:var(--bg)}
+.price-card--featured .price-card__cta{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.price-card--featured .price-card__cta:hover{background:var(--text);border-color:var(--text)}
+@media(max-width:968px){.pricing__grid{grid-template-columns:1fr}}
+.bonus{background:var(--bg-mid)}
+.bonus__head{text-align:center;margin-bottom:3.5rem;max-width:800px;margin-left:auto;margin-right:auto}
+.bonus__head .headline{font-size:clamp(1.8rem,4vw,3rem);margin-top:1.2rem}
+.bonus__list{max-width:800px;margin:0 auto}
+.bonus-item{display:grid;grid-template-columns:3rem 1fr auto;gap:1.5rem;padding:1.5rem 0;border-bottom:1px solid rgba(var(--text-rgb),.08);align-items:center}
+.bonus-item:first-child{border-top:1px solid rgba(var(--text-rgb),.08)}
+.bonus-item__num{font-family:var(--headline-font);font-weight:900;font-size:1.8rem;letter-spacing:-.02em;color:var(--accent);line-height:1}
+.bonus-item__name{font-family:var(--headline-font);font-weight:800;font-size:1.1rem;letter-spacing:-.01em;margin-bottom:.4rem;line-height:1.2}
+.bonus-item__desc{font-size:.85rem;color:rgba(var(--text-rgb),.6);line-height:1.5}
+.bonus-item__value{font-family:var(--mono-font);font-size:.9rem;color:var(--accent);text-align:right;white-space:nowrap}
+.bonus-item__value small{display:block;font-size:.6rem;text-transform:uppercase;letter-spacing:.2em;color:rgba(var(--text-rgb),.4);margin-bottom:.3rem}
+.bonus__total{margin-top:2.5rem;text-align:center;padding:2.5rem 2rem;border:1px solid var(--accent);max-width:800px;margin-left:auto;margin-right:auto}
+.bonus__total-label{font-family:var(--mono-font);font-size:.7rem;text-transform:uppercase;letter-spacing:.25em;color:rgba(var(--text-rgb),.6);margin-bottom:.8rem}
+.bonus__total-amount{font-family:var(--headline-font);font-weight:900;font-size:2.25rem;letter-spacing:-.025em;color:var(--accent);margin-bottom:.4rem;line-height:1}
+.bonus__total-note{font-size:.85rem;color:rgba(var(--text-rgb),.7)}
+.bonus__total-note strong{color:var(--text)}
+@media(max-width:768px){.bonus-item{grid-template-columns:2rem 1fr;gap:1rem}.bonus-item__num{font-size:1.4rem}.bonus-item__value{grid-column:2;text-align:left;margin-top:.5rem}}
+.testimonials{background:var(--bg)}
+.testimonials__head{margin-bottom:3rem;max-width:800px}
+.testimonials__head .headline{font-size:clamp(1.8rem,4vw,3rem);margin-top:1.2rem}
+.testimonials__grid{display:grid;grid-template-columns:1fr;gap:0;max-width:1100px;margin:0 auto}
+.testimonial{padding:2.5rem 0;border-bottom:1px solid rgba(var(--text-rgb),.08);display:grid;grid-template-columns:220px 1fr;gap:3rem;align-items:start}
+.testimonial:last-child{border-bottom:none}
+.testimonial__avatar{position:relative;overflow:hidden;aspect-ratio:4/5;background:var(--bg-mid)}
+.testimonial__avatar img{width:100%;height:100%;object-fit:cover;filter:grayscale(25%) brightness(.85)}
+.testimonial__meta{margin-top:1.2rem}
+.testimonial__name{font-family:var(--headline-font);font-weight:900;font-size:1rem;letter-spacing:-.01em;margin-bottom:.2rem}
+.testimonial__role{font-family:var(--mono-font);font-size:.65rem;text-transform:uppercase;letter-spacing:.1em;color:rgba(var(--text-rgb),.55)}
+.testimonial__quote{font-family:var(--headline-font);font-weight:800;font-size:1.25rem;letter-spacing:-.015em;line-height:1.3;margin-bottom:1.5rem}
+.testimonial__quote em{font-style:normal;color:var(--accent)}
+.testimonial__detail{font-size:.9rem;color:rgba(var(--text-rgb),.7);line-height:1.6;margin-bottom:1.5rem;max-width:40rem}
+.testimonial__stat{display:inline-flex;align-items:baseline;gap:.8rem;padding:.75rem 1rem;border:1px solid rgba(var(--text-rgb),.12);font-family:var(--mono-font);font-size:.68rem;text-transform:uppercase;letter-spacing:.1em;color:rgba(var(--text-rgb),.6)}
+.testimonial__stat strong{font-family:var(--headline-font);font-weight:900;font-size:1.25rem;color:var(--accent);letter-spacing:-.02em}
+@media(max-width:768px){.testimonial{grid-template-columns:1fr;gap:2rem;padding:2rem 0}.testimonial__avatar{max-width:200px}.testimonial__quote{font-size:1.15rem}}
+.faq{background:var(--bg-mid)}
+.faq__grid{display:grid;grid-template-columns:1fr 2fr;gap:3rem;max-width:1000px;margin:0 auto}
+.faq__head .headline{font-size:clamp(1.8rem,4vw,2.5rem);margin-top:1.2rem}
+.faq__head p{margin-top:1.5rem;font-size:.9rem;color:rgba(var(--text-rgb),.6);line-height:1.6}
+.faq__list{display:flex;flex-direction:column}
+.faq-item{border-bottom:1px solid rgba(var(--text-rgb),.08)}
+.faq-item:first-child{border-top:1px solid rgba(var(--text-rgb),.08)}
+.faq-item__q{padding:1.4rem 0;display:flex;justify-content:space-between;align-items:baseline;gap:1.5rem;cursor:pointer;font-family:var(--headline-font);font-weight:800;font-size:.95rem;letter-spacing:-.01em;line-height:1.3;transition:color 300ms;background:none;border:none;width:100%;text-align:left;color:inherit}
+.faq-item__q:hover{color:var(--accent)}
+.faq-item__q-icon{flex-shrink:0;width:1.2rem;height:1.2rem;position:relative;margin-top:.2rem}
+.faq-item__q-icon::before,.faq-item__q-icon::after{content:'';position:absolute;background:currentColor;transition:transform 300ms cubic-bezier(.4,0,.2,1)}
+.faq-item__q-icon::before{top:50%;left:0;right:0;height:1px;transform:translateY(-50%)}
+.faq-item__q-icon::after{left:50%;top:0;bottom:0;width:1px;transform:translateX(-50%)}
+.faq-item.is-open .faq-item__q-icon::after{transform:translateX(-50%) scaleY(0)}
+.faq-item__a{max-height:0;overflow:hidden;transition:max-height 500ms cubic-bezier(.22,1,.36,1)}
+.faq-item.is-open .faq-item__a{max-height:500px}
+.faq-item__a-inner{padding:0 0 1.4rem;font-size:.9rem;line-height:1.6;color:rgba(var(--text-rgb),.7);max-width:40rem}
+@media(max-width:768px){.faq__grid{grid-template-columns:1fr;gap:2rem}}
+.guarantee{background:var(--bg);text-align:center;padding:5rem 2rem}
+.guarantee__badge{width:120px;height:120px;margin:0 auto 2.5rem;border:1px solid var(--accent);border-radius:50%;display:grid;place-items:center;position:relative}
+.guarantee__badge::before{content:'';position:absolute;inset:-6px;border:1px solid rgba(var(--accent-rgb),.2);border-radius:50%}
+.guarantee__badge-text{font-family:var(--headline-font);font-weight:900;font-size:1.8rem;letter-spacing:-.025em;color:var(--accent);line-height:1}
+.guarantee__badge-label{font-family:var(--mono-font);font-size:.55rem;text-transform:uppercase;letter-spacing:.2em;margin-top:.3rem;color:rgba(var(--text-rgb),.5)}
+.guarantee__title{font-family:var(--headline-font);font-weight:900;font-size:clamp(1.6rem,4vw,2.4rem);letter-spacing:-.02em;line-height:1.15;margin:1.2rem 0 1.2rem;max-width:650px;margin-left:auto;margin-right:auto}
+.guarantee__body{max-width:600px;margin:0 auto;font-size:.95rem;color:rgba(var(--text-rgb),.72);line-height:1.6}
+.fit{background:var(--bg-mid)}
+.fit__head{text-align:center;margin-bottom:3.5rem;max-width:800px;margin-left:auto;margin-right:auto}
+.fit__head .headline{font-size:clamp(1.8rem,4vw,3rem);margin-top:1.2rem}
+.fit__grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;max-width:1100px;margin:0 auto}
+.fit__col{padding:2.5rem;border:1px solid rgba(var(--text-rgb),.08)}
+.fit__col--yes{background:var(--bg);border-color:rgba(var(--accent-rgb),.3)}
+.fit__col--no{background:var(--bg-mid)}
+.fit__col-label{font-family:var(--mono-font);font-size:.68rem;text-transform:uppercase;letter-spacing:.25em;margin-bottom:1.25rem;padding-bottom:.8rem;border-bottom:1px solid rgba(var(--text-rgb),.08)}
+.fit__col--yes .fit__col-label{color:var(--accent)}
+.fit__col--no .fit__col-label{color:rgba(var(--text-rgb),.42)}
+.fit__col-title{font-family:var(--headline-font);font-weight:900;font-size:1.2rem;letter-spacing:-.02em;margin-bottom:1.5rem;line-height:1.2}
+.fit__list{list-style:none}
+.fit__list li{padding:.75rem 0;border-bottom:1px solid rgba(var(--text-rgb),.05);display:grid;grid-template-columns:1.2rem 1fr;gap:.6rem;align-items:start;font-size:.9rem;line-height:1.5;color:rgba(var(--text-rgb),.82)}
+.fit__list li:last-child{border-bottom:none}
+.fit__list li::before{font-family:var(--mono-font);font-size:.8rem;padding-top:.05rem}
+.fit__col--yes .fit__list li::before{content:'\\2713';color:var(--accent)}
+.fit__col--no .fit__list li::before{content:'\\2014';color:rgba(var(--text-rgb),.4)}
+@media(max-width:768px){.fit__grid{grid-template-columns:1fr}.fit__col{padding:2rem}}
+.bridge{background:linear-gradient(180deg,var(--bg-mid) 0%,var(--bg) 100%);padding:6rem 2rem;text-align:center}
+.bridge__inner{max-width:800px;margin:0 auto}
+.bridge__title{font-family:var(--headline-font);font-weight:900;font-size:clamp(2rem,4vw,3.5rem);letter-spacing:-.025em;line-height:.95;margin:1rem 0 1.5rem}
+.bridge__title em{font-style:normal;color:var(--accent)}
+.bridge__body{font-size:1rem;color:rgba(var(--text-rgb),.72);line-height:1.6;max-width:600px;margin:0 auto}
+.bridge__steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:3rem 0;border-top:1px solid rgba(var(--text-rgb),.08);border-bottom:1px solid rgba(var(--text-rgb),.08)}
+.bridge__step{padding:1.5rem 1.2rem;border-right:1px solid rgba(var(--text-rgb),.08);text-align:left}
+.bridge__step:last-child{border-right:none}
+.bridge__step-num{font-family:var(--mono-font);font-size:.68rem;letter-spacing:.2em;color:var(--accent);margin-bottom:.8rem}
+.bridge__step-title{font-family:var(--headline-font);font-weight:900;font-size:1rem;letter-spacing:-.01em;margin-bottom:.4rem;line-height:1.2}
+.bridge__step-desc{font-size:.85rem;color:rgba(var(--text-rgb),.6);line-height:1.5}
+.bridge__cta{display:inline-flex;align-items:center;gap:.6rem;padding:1.2rem 2.2rem;background:var(--accent);color:var(--bg);font-family:var(--mono-font);font-size:.75rem;text-transform:uppercase;letter-spacing:.12em;font-weight:500;cursor:pointer;transition:all 400ms cubic-bezier(.4,0,.2,1);border:1px solid var(--accent)}
+.bridge__cta:hover{background:var(--text);border-color:var(--text);transform:translateY(-2px)}
+.bridge__cta span{transition:transform 400ms cubic-bezier(.4,0,.2,1);display:inline-block}
+.bridge__cta:hover span{transform:translateX(4px)}
+.bridge__note{margin-top:1.5rem;font-family:var(--mono-font);font-size:.68rem;text-transform:uppercase;letter-spacing:.15em;color:rgba(var(--text-rgb),.42)}
+@media(max-width:768px){.bridge__steps{grid-template-columns:1fr}.bridge__step{border-right:none;border-bottom:1px solid rgba(var(--text-rgb),.08)}.bridge__step:last-child{border-bottom:none}}
+.footer{background:var(--bg);padding:3rem 2rem 2rem;border-top:1px solid rgba(var(--text-rgb),.06)}
+.footer__inner{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:2rem;padding-bottom:2.5rem;border-bottom:1px solid rgba(var(--text-rgb),.06)}
+.footer__brand-name{font-family:var(--headline-font);font-weight:900;font-size:1rem;letter-spacing:.02em;margin-bottom:.8rem;display:flex;align-items:center;gap:.6rem}
+.footer__brand-name::before{content:attr(data-short);width:24px;height:24px;border:1.5px solid var(--accent);display:grid;place-items:center;font-size:.55rem;font-family:var(--mono-font);color:var(--accent);font-weight:500}
+.footer__brand-tagline{font-size:.85rem;color:rgba(var(--text-rgb),.55);line-height:1.6;max-width:25rem;margin-bottom:1.2rem}
+.footer__brand-meta{font-family:var(--mono-font);font-size:.65rem;color:rgba(var(--text-rgb),.4);text-transform:uppercase;letter-spacing:.1em;line-height:1.8}
+.footer__col-title{font-family:var(--mono-font);font-size:.65rem;text-transform:uppercase;letter-spacing:.2em;color:rgba(var(--text-rgb),.5);margin-bottom:1.2rem}
+.footer__col ul{list-style:none}
+.footer__col ul li{padding:.3rem 0;font-size:.85rem;color:rgba(var(--text-rgb),.7);transition:color 300ms;cursor:pointer}
+.footer__col ul li:hover{color:var(--accent)}
+.footer__bottom{max-width:1280px;margin:1.5rem auto 0;display:flex;justify-content:space-between;align-items:center;font-family:var(--mono-font);font-size:.65rem;text-transform:uppercase;letter-spacing:.12em;color:rgba(var(--text-rgb),.4);flex-wrap:wrap;gap:1rem}
+@media(max-width:768px){.footer__inner{grid-template-columns:1fr 1fr;gap:2rem}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.urgency__pulse::after{animation:none}}
+
+/* Hero Video Block (Existing Feature) */
+.hero__video-wrap{position:relative;width:100%;border-radius:12px;overflow:hidden;background:var(--bg-mid);aspect-ratio:16/9;display:flex;align-items:center;justify-content:center}
+.hero__video-wrap video{width:100%;height:100%;object-fit:cover;display:block}
+.hero__video-wrap .video-controls{position:absolute;bottom:1rem;left:50%;transform:translateX(-50%);display:flex;gap:.5rem;opacity:0;transition:opacity 400ms;z-index:2}
+.hero__video-wrap:hover .video-controls{opacity:1}
+.hero__video-wrap .video-controls button{background:rgba(0,0,0,.6);color:#fff;border:none;padding:.4rem .8rem;border-radius:4px;font-size:.7rem;cursor:pointer;transition:background 200ms}
+.hero__video-wrap .video-controls button:hover{background:rgba(0,0,0,.85)}
+.hero__video-thumb{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;z-index:1}
+.hero__video-play{position:absolute;z-index:2;width:64px;height:64px;background:rgba(0,0,0,.6);border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px solid rgba(255,255,255,.3);transition:all 300ms;cursor:pointer}
+.hero__video-play:hover{background:rgba(0,0,0,.8);transform:scale(1.08)}
+.hero__video-play svg{width:32px;height:32px;fill:#fff}
+.hero__video-modal{position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;pointer-events:none}
+.hero__video-modal.show{display:flex;pointer-events:auto}
+.hero__video-modal .backdrop{position:absolute;inset:0;cursor:pointer}
+.hero__video-modal .frame{position:relative;width:90%;max-width:900px;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden}
+.hero__video-modal .frame iframe{width:100%;height:100%;border:none}
+.hero__video-modal .close{position:absolute;top:-40px;right:0;background:none;border:none;color:#fff;font-size:2rem;cursor:pointer;transition:color 300ms;z-index:2}
+.hero__video-modal .close:hover{color:#ccc}
+@media(max-width:768px){.hero__video-modal .close{top:auto;bottom:calc(100% + 10px);right:0;font-size:1.8rem}}
+`;
+
+const templateOverrides = {
+  forest: ``,
+  editorial: `
+.tpl-editorial{
+  --bg:#f4f1ea;--bg-rgb:244,241,234;
+  --bg-mid:#ebe6db;--bg-mid-rgb:235,230,219;
+  --bg-light:#ddd5c5;
+  --text:#1a1814;--text-rgb:26,24,20;
+  --accent:#8b2c1d;--accent-rgb:139,44,29;
+  --headline-font:'Fraunces',Georgia,serif;
+  --body-font:'Inter',sans-serif;
+}
+.tpl-editorial .hero{background:linear-gradient(180deg,var(--bg) 0%,var(--bg-mid) 100%)}
+.tpl-editorial .hero__title em{font-style:italic}
+.tpl-editorial .hero__title em::after{display:none}
+.tpl-editorial .features__left{position:static;height:auto;padding:0 0 3rem}
+.tpl-editorial .feat-item__img{display:none}
+.tpl-editorial .feat-item__desc-wrap{min-height:auto!important}
+.tpl-editorial .feat-item:hover .feat-item__desc{opacity:1}
+.tpl-editorial .feat-item__title{position:relative;display:inline-block}
+.tpl-editorial .feat-item__title::after{content:'';position:absolute;left:0;bottom:-4px;width:0;height:1px;background:var(--accent);transition:width 500ms cubic-bezier(.22,1,.36,1)}
+.tpl-editorial .feat-item:hover .feat-item__title::after{width:100%}
+.tpl-editorial .pain__card{border:1px solid rgba(var(--text-rgb),.12)}
+.tpl-editorial .guarantee__badge{border-width:2px}
+.tpl-editorial .compare__table th{background:var(--bg-mid)}
+.tpl-editorial .solution__col--bad{background:var(--bg-mid)}
+.tpl-editorial .solution__col--good{background:var(--bg)}
+.tpl-editorial .price-card--featured{background:var(--bg)}
+.tpl-editorial .testimonial__avatar img{filter:sepia(15%) contrast(1.05)}
+.tpl-editorial .btn{border-width:1px}
+.tpl-editorial .hero__panel{background:rgba(var(--bg-mid-rgb),.8)}
+.tpl-editorial .hero__video-wrap{border-radius:8px}
+`,
+  mono: `
+.tpl-mono{
+  --bg:#ffffff;--bg-rgb:255,255,255;
+  --bg-mid:#f5f5f5;--bg-mid-rgb:245,245,245;
+  --bg-light:#e8e8e8;
+  --text:#0a0a0a;--text-rgb:10,10,10;
+  --accent:#f5d800;--accent-rgb:245,216,0;
+  --headline-font:'IBM Plex Mono',monospace;
+  --body-font:'IBM Plex Mono',monospace;
+  --border-w:2px;
+}
+.tpl-mono .hero{background:var(--bg)}
+.tpl-mono .hero::before{display:none}
+.tpl-mono .hero__title{font-size:clamp(2rem,5vw,4rem);letter-spacing:-.04em;line-height:1.05}
+.tpl-mono .hero__title em::after{display:none}
+.tpl-mono .hero__title em{background:var(--accent);padding:0 .15em}
+.tpl-mono .hero__panel{border:2px solid var(--text);background:var(--bg)}
+.tpl-mono .features__left{position:static;height:auto;padding:0 0 3rem}
+.tpl-mono .feat-item__img{display:none}
+.tpl-mono .feat-item__desc-wrap{min-height:auto!important}
+.tpl-mono .feat-item:hover .feat-item__desc{opacity:1}
+.tpl-mono .feat-item{border-bottom:2px solid var(--text)}
+.tpl-mono .feat-item__title{font-size:1.3rem;text-transform:uppercase;letter-spacing:-.02em}
+.tpl-mono .feat-item__num{font-weight:700}
+.tpl-mono .btn{border:2px solid var(--text);font-weight:600}
+.tpl-mono .btn--primary{background:var(--text);color:var(--bg)}
+.tpl-mono .btn--primary:hover{background:var(--accent);border-color:var(--accent);color:var(--text)}
+.tpl-mono .pain__card{border:2px solid var(--text);background:var(--bg)}
+.tpl-mono .solution__grid{border:2px solid var(--text)}
+.tpl-mono .solution__col--bad{border-right:2px solid var(--text)}
+.tpl-mono .compare__table-wrap{border:2px solid var(--text)}
+.tpl-mono .compare__table th{background:var(--text);color:var(--bg)}
+.tpl-mono .compare__table th.featured{background:var(--accent);color:var(--text);border-bottom:2px solid var(--text)}
+.tpl-mono .compare__table td.featured{background:rgba(var(--accent-rgb),.15)}
+.tpl-mono .price-card{border:2px solid var(--text)}
+.tpl-mono .price-card--featured{border:2px solid var(--text);background:var(--bg);box-shadow:6px 6px 0 var(--accent)}
+.tpl-mono .price-card__badge{background:var(--text);color:var(--bg)}
+.tpl-mono .urgency{border-top:2px solid var(--text)}
+.tpl-mono .guarantee__badge{border:2px solid var(--text)}
+.tpl-mono .guarantee__badge::before{border:2px solid var(--accent-rgb)}
+.tpl-mono .fit__col{border:2px solid var(--text)}
+.tpl-mono .fit__col--yes{background:var(--accent)}
+.tpl-mono .fit__col--yes .fit__col-label{color:var(--text)}
+.tpl-mono .bonus__total{border:2px solid var(--text)}
+.tpl-mono .testimonial__stat{border:2px solid var(--text)}
+.tpl-mono .faq-item__q{font-family:var(--mono-font);font-weight:600}
+.tpl-mono .proof__logo{font-family:var(--mono-font);text-transform:uppercase}
+.tpl-mono .nav{background:rgba(255,255,255,.9);border-bottom:2px solid var(--text)}
+.tpl-mono .hero__video-wrap{border:2px solid var(--text)}
+.tpl-mono .hero__video-play{border-color:var(--text)}
+`,
+  onyx: `
+.tpl-onyx{
+  --bg:#050505;--bg-rgb:5,5,5;
+  --bg-mid:#0f0f0f;--bg-mid-rgb:15,15,15;
+  --bg-light:#1a1a1a;
+  --text:#f0f0f0;--text-rgb:240,240,240;
+  --accent:#a3ff12;--accent-rgb:163,255,18;
+  --headline-font:'Space Grotesk',sans-serif;
+}
+.tpl-onyx .hero{background:linear-gradient(180deg,var(--bg) 0%,var(--bg-mid) 100%)}
+.tpl-onyx .hero::before{
+  background-image:linear-gradient(rgba(var(--accent-rgb),.03) 1px,transparent 1px),linear-gradient(90deg,rgba(var(--accent-rgb),.03) 1px,transparent 1px);
+  background-size:40px 40px;
+  mask-image:none;-webkit-mask-image:none;
+}
+.tpl-onyx .hero__title em::after{background:var(--accent);opacity:.6;height:.04em}
+.tpl-onyx .hero__panel{border:1px solid rgba(var(--accent-rgb),.15);box-shadow:0 0 40px rgba(var(--accent-rgb),.05)}
+.tpl-onyx .feat-item__img{filter:grayscale(80%) brightness(.4) contrast(1.3)}
+.tpl-onyx .feat-item__title{text-shadow:0 0 30px rgba(var(--accent-rgb),.1)}
+.tpl-onyx .urgency{border-top:1px solid var(--accent);box-shadow:0 -10px 40px rgba(var(--accent-rgb),.08)}
+.tpl-onyx .urgency__pulse{box-shadow:0 0 10px var(--accent)}
+.tpl-onyx .btn--primary:hover{box-shadow:0 0 20px rgba(var(--accent-rgb),.3)}
+.tpl-onyx .price-card--featured{box-shadow:0 0 30px rgba(var(--accent-rgb),.08)}
+.tpl-onyx .price-card--featured .price-card__cta:hover{box-shadow:0 0 20px rgba(var(--accent-rgb),.3)}
+.tpl-onyx .guarantee__badge{box-shadow:0 0 30px rgba(var(--accent-rgb),.1)}
+.tpl-onyx .bridge__cta:hover{box-shadow:0 0 25px rgba(var(--accent-rgb),.4)}
+.tpl-onyx .nav__cta:hover{box-shadow:0 0 15px rgba(var(--accent-rgb),.2)}
+.tpl-onyx .compare__table th.featured{box-shadow:inset 0 -2px 0 var(--accent)}
+.tpl-onyx .proof__num{text-shadow:0 0 20px rgba(var(--accent-rgb),.1)}
+.tpl-onyx .bonus__total{box-shadow:0 0 30px rgba(var(--accent-rgb),.06)}
+.tpl-onyx .hero__video-play{border-color:rgba(var(--accent-rgb),.4)}
+`,
+  minimal: `
+.tpl-minimal{
+  --bg:#fafafa;--bg-rgb:250,250,250;
+  --bg-mid:#f0f0f0;--bg-mid-rgb:240,240,240;
+  --bg-light:#e5e5e5;
+  --text:#1a1a1a;--text-rgb:26,26,26;
+  --accent:#4f8cf7;--accent-rgb:79,140,247;
+  --headline-font:'Inter',sans-serif;
+  --body-font:'Inter',sans-serif;
+  --mono-font:'IBM Plex Mono',monospace;
+  --border-w:1px;
+  --btn-radius:4px;
+}
+.tpl-minimal .hero{background:linear-gradient(180deg,var(--bg) 0%,var(--bg-mid) 100%)}
+.tpl-minimal .hero::before{display:none}
+.tpl-minimal .hero__title em::after{background:var(--accent);height:.04em}
+.tpl-minimal .hero__panel{background:var(--bg);border:1px solid rgba(var(--text-rgb),.08)}
+.tpl-minimal .pain__card{background:var(--bg);border:1px solid rgba(var(--text-rgb),.08)}
+.tpl-minimal .solution__col--good{background:var(--bg)}
+.tpl-minimal .solution__col--bad{background:var(--bg-mid)}
+.tpl-minimal .price-card{background:var(--bg);border:1px solid rgba(var(--text-rgb),.08)}
+.tpl-minimal .price-card--featured{border:1px solid var(--accent);background:var(--bg)}
+.tpl-minimal .price-card__badge{background:var(--accent);color:var(--bg)}
+.tpl-minimal .compare__table th{background:var(--bg-mid)}
+.tpl-minimal .guarantee__badge{border:1px solid var(--accent)}
+.tpl-minimal .guarantee__badge-text{color:var(--accent)}
+.tpl-minimal .btn{border-radius:4px;border-width:1px}
+.tpl-minimal .btn--primary{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+.tpl-minimal .btn--primary:hover{background:var(--text);border-color:var(--text);color:var(--bg)}
+.tpl-minimal .btn--ghost:hover{background:rgba(var(--accent-rgb),.06)}
+.tpl-minimal .feat-item__img{filter:grayscale(0%) brightness(.95)}
+.tpl-minimal .features__left{position:static;height:auto;padding:0 0 3rem}
+.tpl-minimal .feat-item__desc-wrap{min-height:auto!important}
+.tpl-minimal .feat-item:hover .feat-item__desc{opacity:1}
+.tpl-minimal .feat-item__img{display:none}
+.tpl-minimal .nav{background:rgba(var(--bg-rgb),.85)}
+.tpl-minimal .nav__cta{border-radius:4px}
+.tpl-minimal .bridge__cta{border-radius:4px;background:var(--accent);color:var(--bg)}
+.tpl-minimal .bridge__cta:hover{background:var(--text);color:var(--bg)}
+.tpl-minimal .urgency{border-top:1px solid var(--accent)}
+.tpl-minimal .urgency__cta{background:var(--accent);color:var(--bg)}
+.tpl-minimal .urgency__cta:hover{background:var(--text);color:var(--bg)}
+.tpl-minimal .proof__num{color:var(--text)}
+.tpl-minimal .proof__num span{color:var(--accent)}
+.tpl-minimal .footer__brand-name::before{border-color:var(--accent);color:var(--accent)}
+.tpl-minimal .testimonial__avatar img{filter:none}
+.tpl-minimal .bonus__total{border:1px solid var(--accent)}
+.tpl-minimal .hero__video-wrap{border-radius:8px;box-shadow:0 2px 12px rgba(0,0,0,.06)}
+`,
+  vibrant: `
+.tpl-vibrant{
+  --bg:#090514;--bg-rgb:9,5,20;
+  --bg-mid:#150d27;--bg-mid-rgb:21,13,39;
+  --bg-light:#241642;
+  --text:#ffffff;--text-rgb:255,255,255;
+  --accent:#ff3366;--accent-rgb:255,51,102;
+  --accent-2:#ff9933;
+  --headline-font:'Outfit',sans-serif;
+  --body-font:'Inter',sans-serif;
+  --mono-font:'IBM Plex Mono',monospace;
+  --border-w:1px;
+  --btn-radius:12px;
+}
+/* Background Ambient Glow */
+.tpl-vibrant body {
+    background-color: var(--bg);
+    background-image: 
+        radial-gradient(circle at 15% 50%, rgba(255, 51, 102, 0.12), transparent 25vw),
+        radial-gradient(circle at 85% 30%, rgba(255, 153, 51, 0.12), transparent 25vw);
+    background-attachment: fixed;
+}
+.tpl-vibrant .hero{background:transparent;}
+.tpl-vibrant .hero::before{
+  background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);
+  background-size:40px 40px;
+  mask-image:radial-gradient(ellipse at center,black 40%,transparent 80%);
+  -webkit-mask-image:radial-gradient(ellipse at center,black 40%,transparent 80%);
+}
+/* Highlight Text */
+.tpl-vibrant .hero__title em, .tpl-vibrant .bridge__title em {
+  background:linear-gradient(135deg, var(--accent), var(--accent-2));
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+  position:relative;
+}
+.tpl-vibrant .hero__title em::after{display:none;}
+/* Glassmorphism & Cards */
+.tpl-vibrant .hero__panel, .tpl-vibrant .pain__card, .tpl-vibrant .price-card, .tpl-vibrant .solution__col, .tpl-vibrant .fit__col, .tpl-vibrant .faq-item {
+  background: rgba(21, 13, 39, 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.tpl-vibrant .feat-item { border-bottom: 1px solid rgba(255, 255, 255, 0.05); }
+/* Buttons */
+.tpl-vibrant .btn {border-radius: 12px; border:none; letter-spacing:0.05em;}
+.tpl-vibrant .btn--primary, .tpl-vibrant .bridge__cta, .tpl-vibrant .urgency__cta {
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: #fff;
+  box-shadow: 0 8px 25px rgba(255, 51, 102, 0.35);
+  border: none;
+}
+.tpl-vibrant .btn--primary:hover, .tpl-vibrant .bridge__cta:hover, .tpl-vibrant .urgency__cta:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 12px 35px rgba(255, 51, 102, 0.5);
+}
+.tpl-vibrant .btn--ghost { background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); color: #fff; }
+.tpl-vibrant .btn--ghost:hover { background: rgba(255, 255, 255, 0.1); border-color: rgba(255, 255, 255, 0.2); }
+.tpl-vibrant .nav__cta { border-radius: 8px; border: 1px solid rgba(255,255,255,0.2); background:rgba(255,255,255,0.05); }
+.tpl-vibrant .nav__cta:hover { background: #fff; color: var(--bg); }
+/* Gradients for Text & Numbers */
+.tpl-vibrant .feat-item__num, .tpl-vibrant .pain__card-stat-num, .tpl-vibrant .hero__stat-unit, .tpl-vibrant .testimonial__stat strong, .tpl-vibrant .bonus-item__num {
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+.tpl-vibrant .price-card__badge {
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  font-weight: 800;
+}
+.tpl-vibrant .guarantee__badge {
+  border: none;
+  background: rgba(255, 51, 102, 0.1);
+  box-shadow: 0 0 30px rgba(255, 51, 102, 0.2);
+}
+.tpl-vibrant .guarantee__badge::before { display: none; }
+.tpl-vibrant .guarantee__badge-text {
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+.tpl-vibrant .bonus__total-amount {
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+/* Specific Sections */
+.tpl-vibrant .solution__col--good { border-left: 2px solid var(--accent); background: rgba(255,51,102,0.05); }
+.tpl-vibrant .solution__col--bad { background: transparent; }
+.tpl-vibrant .price-card--featured {
+  background: rgba(255, 51, 102, 0.05);
+  border: 1px solid var(--accent);
+  box-shadow: 0 0 40px rgba(255, 51, 102, 0.15);
+}
+.tpl-vibrant .compare__table th { background: rgba(255, 255, 255, 0.03); }
+.tpl-vibrant .compare__table td:first-child { background: rgba(0, 0, 0, 0.2); }
+.tpl-vibrant .compare__table td.featured { background: rgba(255, 51, 102, 0.05); border-left:1px solid rgba(255,51,102,0.2); border-right:1px solid rgba(255,51,102,0.2); }
+.tpl-vibrant .compare__table th.featured { background: rgba(255, 51, 102, 0.15); color: #fff; border-top: 2px solid var(--accent); border-bottom: none; }
+.tpl-vibrant .nav { background: rgba(9, 5, 20, 0.85); border-bottom: 1px solid rgba(255,255,255,0.05); backdrop-filter: blur(20px); }
+.tpl-vibrant .urgency { border-top: 1px solid rgba(255,255,255,0.05); background: rgba(9, 5, 20, 0.95); backdrop-filter: blur(10px); }
+.tpl-vibrant .feat-item__title{color:var(--text)}
+.tpl-vibrant .feat-item:hover .feat-item__title{color:var(--accent)}
+.tpl-vibrant .faq-item__q:hover{color:var(--accent-2)}
+.tpl-vibrant .footer__brand-name::before{border-color:var(--accent);color:var(--accent)}
+.tpl-vibrant .footer__col ul li:hover{color:var(--accent-2)}
+.tpl-vibrant .hero__video-play{border-color:rgba(255, 51, 102, 0.5); background: rgba(255, 51, 102, 0.2); backdrop-filter: blur(4px);}
+.tpl-vibrant .hero__video-play:hover{background: rgba(255, 51, 102, 0.6); transform:scale(1.1);}
+`
+};
+
+const defaultStyles={
+  forest:{accent:'#b8a878',bg:'#0d1310',bgMid:'#1a2420',text:'#f4f4f4',headlineFont:'Montserrat',bodyFont:'Inter',textColor:'#ff4444'},
+  editorial:{accent:'#8b2c1d',bg:'#f4f1ea',bgMid:'#ebe6db',text:'#1a1814',headlineFont:'Fraunces',bodyFont:'Inter',textColor:'#8b2c1d'},
+  mono:{accent:'#f5d800',bg:'#ffffff',bgMid:'#f5f5f5',text:'#0a0a0a',headlineFont:'IBM Plex Mono',bodyFont:'IBM Plex Mono',textColor:'#f5d800'},
+  onyx:{accent:'#a3ff12',bg:'#050505',bgMid:'#0f0f0f',text:'#f0f0f0',headlineFont:'Space Grotesk',bodyFont:'Inter',textColor:'#a3ff12'},
+  minimal:{accent:'#4f8cf7',bg:'#fafafa',bgMid:'#f0f0f0',text:'#1a1a1a',headlineFont:'Inter',bodyFont:'Inter',textColor:'#4f8cf7'},
+  vibrant:{accent:'#ff6b6b',bg:'#0f0a1a',bgMid:'#1a1228',text:'#ffffff',headlineFont:'Outfit',bodyFont:'Inter',textColor:'#ff6b6b'}
+};
+
+const templateFonts={
+  forest:'<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800;900&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">',
+  editorial:'<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,700;9..144,900&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">',
+  mono:'<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap">',
+  onyx:'<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">',
+  minimal:'<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@500&display=swap">',
+  vibrant:'<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">'
+};
+
+function rep(prefix,count,groupLabel,fields){const r=[];for(let i=0;i<count;i++){const n=String(i+1).padStart(2,'0');fields.forEach(f=>{r.push({path:prefix+'.'+i+'.'+f.key,label:f.label,type:f.type||'text',rows:f.rows,group:groupLabel+' '+n});});}return r;}
+const schema=[
+  {id:'brand',label:'Brand',num:'00',fields:[
+    {path:'brand',label:'Nama Brand'},{path:'brandShort',label:'Singkatan (untuk logo mark)'},{path:'tagline',label:'Tagline (untuk footer & title)'}
+  ]},
+  {id:'hero',label:'Hero',num:'01',fields:[
+    {path:'hero.eyebrow',label:'Eyebrow'},{path:'hero.title',label:'Judul (HTML: <em>...</em>)',type:'textarea',rows:2},{path:'hero.sub',label:'Subjudul',type:'textarea',rows:3},{path:'hero.cta1',label:'Teks Tombol Utama'},{path:'hero.cta1Url',label:'Link Tombol Utama (WA/Checkout)'},{path:'hero.cta2',label:'Teks Tombol Kedua'},{path:'hero.cta2Url',label:'Link Tombol Kedua'},{path:'hero.statNum',label:'Stat Angka'},{path:'hero.statUnit',label:'Stat Unit'},{path:'hero.statDesc',label:'Stat Deskripsi',type:'textarea',rows:2},{path:'hero.meta1Num',label:'Meta 1 Angka'},{path:'hero.meta1Label',label:'Meta 1 Label'},{path:'hero.meta2Num',label:'Meta 2 Angka'},{path:'hero.meta2Label',label:'Meta 2 Label'},
+    // CHUNK: Fitur Background Video Eksternal
+    {path:'hero.bgVideoUrl',label:'URL Video Background (MP4 Eksternal - Opsional)'},
+    {path:'style.mediaType',label:'Jenis Media Hero',type:'select',options:['image','youtube','upload']},
+    {path:'style.videoUrl',label:'URL Video YouTube',type:'text'},
+    {path:'style.videoFile',label:'Upload Video (MP4, WebM, OGG)',type:'video'},
+    {path:'style.videoThumb',label:'Thumbnail Video (opsional)',type:'image'}
+  ]},
+  {id:'pain',label:'Pain',num:'02',fields:[{path:'pain.intro',label:'Intro',type:'textarea',rows:2}].concat(rep('pain.blocks',2,'Pain Block',[
+    {key:'num',label:'Nomor/Label'},{key:'title',label:'Judul'},{key:'body',label:'Body',type:'textarea',rows:4},{key:'statNum',label:'Stat Angka'},{key:'statLabel',label:'Stat Label'}
+  ]))},
+  {id:'solution',label:'Solution',num:'03',fields:[
+    {path:'solution.intro',label:'Intro',type:'textarea',rows:2},{path:'solution.badLabel',label:'Label Skenario Buruk'},{path:'solution.badTitle',label:'Judul Skenario Buruk'},{path:'solution.badStepsText',label:'Langkah Buruk (satu per baris)',type:'textarea',rows:5},{path:'solution.goodLabel',label:'Label Skenario Baik'},{path:'solution.goodTitle',label:'Judul Skenario Baik'},{path:'solution.goodStepsText',label:'Langkah Baik (satu per baris)',type:'textarea',rows:5}
+  ]},
+  {id:'proof',label:'Social Proof',num:'04',fields:[].concat(rep('proof.stats',4,'Stat',[
+    {key:'num',label:'Angka'},{key:'unit',label:'Unit (opsional)'},{key:'label',label:'Label'}
+  ])).concat([{path:'proof.logosText',label:'Logo/Nama Klien (satu per baris)',type:'textarea',rows:6}])},
+  {id:'features',label:'Features',num:'05',fields:[
+    {path:'features.eyebrow',label:'Eyebrow'},{path:'features.headline',label:'Headline',type:'textarea',rows:2},{path:'features.body',label:'Body',type:'textarea',rows:2}
+  ].concat(rep('features.items',6,'Feature',[
+    {key:'num',label:'Nomor'},{key:'title',label:'Judul'},{key:'desc',label:'Deskripsi',type:'textarea',rows:2},{key:'img',label:'Image Seed (keyword unik)'}
+  ]))},
+  {id:'compare',label:'Compare',num:'06',fields:[
+    {path:'compare.intro',label:'Intro',type:'textarea',rows:2},{path:'compare.col0',label:'Kolom 1 Header'},{path:'compare.col1',label:'Kolom 2 Header'},{path:'compare.col2',label:'Kolom 3 Header (featured)'},{path:'compare.col3',label:'Kolom 4 Header'},{path:'compare.rowsText',label:'Baris — format: Label|Val1|Val2|Val3|Val4 (satu row per baris)',type:'textarea',rows:8}
+  ]},
+  {id:'urgency',label:'Urgency',num:'07',fields:[{path:'urgency.text',label:'Teks (HTML: <strong>...)'},{path:'urgency.cta',label:'Teks Tombol'},{path:'urgency.ctaUrl',label:'Link Tombol (WA/Checkout)'}]},
+  {id:'pricing',label:'Pricing',num:'08',fields:[{path:'pricing.intro',label:'Intro',type:'textarea',rows:2}].concat(rep('pricing.plans',3,'Plan',[
+    {key:'name',label:'Nama Plan'},{key:'target',label:'Target'},{key:'price',label:'Harga'},{key:'period',label:'Periode'},{key:'featuresText',label:'Fitur (satu per baris)',type:'textarea',rows:5},{key:'cta',label:'Teks Tombol'},{key:'ctaUrl',label:'Link Tombol (WA/Checkout)'}
+  ]))},
+  {id:'bonus',label:'Bonus',num:'09',fields:[{path:'bonus.intro',label:'Intro',type:'textarea',rows:2}].concat(rep('bonus.items',4,'Bonus',[
+    {key:'num',label:'Nomor'},{key:'name',label:'Nama'},{key:'desc',label:'Deskripsi',type:'textarea',rows:2},{key:'value',label:'Nilai'}
+  ])).concat([{path:'bonus.total',label:'Total Nilai Bonus'},{path:'bonus.totalNote',label:'Catatan Total (HTML: <strong>...)'}])},
+  {id:'testimonials',label:'Testimonials',num:'10',fields:[
+    {path:'testimonials.eyebrow',label:'Eyebrow'},{path:'testimonials.headline',label:'Headline',type:'textarea',rows:2}
+  ].concat(rep('testimonials.items',3,'Testimonial',[
+    {key:'name',label:'Nama'},{key:'role',label:'Role'},{key:'img',label:'Image Seed'},{key:'quote',label:'Quote (HTML: <em>...)',type:'textarea',rows:2},{key:'detail',label:'Detail',type:'textarea',rows:3},{key:'statNum',label:'Stat Angka'},{key:'statLabel',label:'Stat Label'}
+  ]))},
+  {id:'faq',label:'FAQ',num:'11',fields:[
+    {path:'faq.eyebrow',label:'Eyebrow'},{path:'faq.headline',label:'Headline'},{path:'faq.sub',label:'Sub',type:'textarea',rows:2}
+  ].concat(rep('faq.items',7,'FAQ',[
+    {key:'q',label:'Pertanyaan',type:'textarea',rows:1},{key:'a',label:'Jawaban',type:'textarea',rows:3}
+  ]))},
+  {id:'guarantee',label:'Guarantee',num:'12',fields:[
+    {path:'guarantee.badge',label:'Badge Angka/Text'},{path:'guarantee.badgeLabel',label:'Badge Label'},{path:'guarantee.eyebrow',label:'Eyebrow'},{path:'guarantee.title',label:'Judul',type:'textarea',rows:2},{path:'guarantee.body',label:'Body',type:'textarea',rows:4}
+  ]},
+  {id:'fit',label:'Cocok/Tidak',num:'13',fields:[
+    {path:'fit.intro',label:'Intro',type:'textarea',rows:2},{path:'fit.yesLabel',label:'Label Cocok'},{path:'fit.yesTitle',label:'Judul Cocok'},{path:'fit.yesText',label:'Daftar Cocok (satu per baris)',type:'textarea',rows:7},{path:'fit.noLabel',label:'Label Tidak Cocok'},{path:'fit.noTitle',label:'Judul Tidak Cocok'},{path:'fit.noText',label:'Daftar Tidak Cocok (satu per baris)',type:'textarea',rows:6}
+  ]},
+  {id:'bridge',label:'Bridge',num:'14',fields:[
+    {path:'bridge.eyebrow',label:'Eyebrow'},{path:'bridge.title',label:'Judul (HTML: <em>...)',type:'textarea',rows:2},{path:'bridge.body',label:'Body',type:'textarea',rows:3}
+  ].concat(rep('bridge.steps',3,'Step',[
+    {key:'num',label:'Nomor'},{key:'title',label:'Judul'},{key:'desc',label:'Deskripsi',type:'textarea',rows:2}
+  ])).concat([{path:'bridge.cta',label:'Teks Tombol'},{path:'bridge.ctaUrl',label:'Link Tombol (WA/Checkout)'},{path:'bridge.note',label:'Note'}])},
+  {id:'images',label:'Gambar',num:'15',fields:[
+    {path:'images.feature1',label:'Feature 1 Gambar',type:'image'},
+    {path:'images.feature2',label:'Feature 2 Gambar',type:'image'},
+    {path:'images.feature3',label:'Feature 3 Gambar',type:'image'},
+    {path:'images.feature4',label:'Feature 4 Gambar',type:'image'},
+    {path:'images.feature5',label:'Feature 5 Gambar',type:'image'},
+    {path:'images.feature6',label:'Feature 6 Gambar',type:'image'},
+    {path:'images.testimonial1',label:'Testimonial 1 Avatar',type:'image'},
+    {path:'images.testimonial2',label:'Testimonial 2 Avatar',type:'image'},
+    {path:'images.testimonial3',label:'Testimonial 3 Avatar',type:'image'}
+  ]},
+  {id:'seo',label:'SEO & Tracking',num:'16',fields:[
+    {path:'seo.title',label:'Meta Title (Judul Web)'},
+    {path:'seo.description',label:'Meta Description',type:'textarea',rows:2},
+    {path:'seo.image',label:'Thumbnail Share (WA/FB/IG)',type:'image'},
+    {path:'seo.trackingCode',label:'Custom Script / FB Pixel (<head>)',type:'textarea',rows:4}
+  ]},
+  {id:'style',label:'🎨 Gaya',num:'17',fields:[
+    {path:'style.accent',label:'Warna Aksen',type:'color'},
+    {path:'style.bg',label:'Warna Latar',type:'color'},
+    {path:'style.bgMid',label:'Warna Sekunder (Kartu)',type:'color'},
+    {path:'style.text',label:'Warna Teks',type:'color'},
+    {path:'style.headlineFont',label:'Font Judul',type:'font'},
+    {path:'style.bodyFont',label:'Font Body',type:'font'},
+    {path:'style.textToChange',label:'Teks yang ingin diwarnai (contoh: KARYA)',type:'text'},
+    {path:'style.textColor',label:'Warna Baru untuk teks tersebut',type:'color'}
+  ]}
+];
+
+window.resetStyleToTemplate = function(tpl) {
+  const def = defaultStyles[tpl] || defaultStyles.forest;
+  if(!data.style) data.style = {};
+  
+  const keysToReset = ['accent', 'bg', 'bgMid', 'text', 'headlineFont', 'bodyFont', 'textColor'];
+  keysToReset.forEach(k => { data.style[k] = def[k]; });
+
+  const panel = document.querySelector('.form-panel.active[data-section="style"]');
+  if(panel) {
+    const inputs = panel.querySelectorAll('input[type="color"], select, input[type="text"]');
+    inputs.forEach(el => {
+      const path = el.dataset.path;
+      if(path && keysToReset.includes(path.replace('style.',''))) {
+        const val = getPath(data, path);
+        if(val !== undefined) {
+          if(el.type === 'color') el.value = val;
+          else if(el.tagName === 'SELECT') el.value = val;
+          else el.value = val;
+        }
+      }
+    });
+  }
+  if(typeof schedulePreview === 'function') schedulePreview();
+  if(typeof scheduleAutoSave === 'function') scheduleAutoSave();
+};
+
+function replaceTextWithColor(html, text, color) {
+  if (!text || !color) return html;
+  const escaped = text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const regex = new RegExp('\\b' + escaped + '\\b', 'gi');
+  let result = '';
+  let i = 0;
+  while (i < html.length) {
+    if (html[i] === '<') {
+      let j = i + 1;
+      while (j < html.length && html[j] !== '>') j++;
+      result += html.substring(i, j + 1);
+      i = j + 1;
+    } else {
+      let j = i;
+      while (j < html.length && html[j] !== '<') j++;
+      let textContent = html.substring(i, j);
+      textContent = textContent.replace(regex, match => `<span style="color:${color}">${match}</span>`);
+      result += textContent;
+      i = j;
+    }
+  }
+  return result;
+}
+
+function buildForm(){
+  const tabsEl=document.getElementById('tabs');
+  const formEl=document.getElementById('formArea');
+  tabsEl.innerHTML='';formEl.innerHTML='';
+  schema.forEach(section=>{
+    const tab=document.createElement('button');
+    tab.className='gen-tab'+(section.id===activeTab?' active':'');
+    tab.dataset.section=section.id;
+    tab.innerHTML='<span class="gen-tab-num">'+section.num+'</span><span>'+section.label+'</span>';
+    tab.addEventListener('click',()=>switchTab(section.id));
+    tabsEl.appendChild(tab);
+    
+    const panel=document.createElement('div');
+    panel.className='form-panel'+(section.id===activeTab?' active':'');
+    panel.dataset.section=section.id;
+    panel.innerHTML='<div class="form-panel-head"><div class="form-panel-title">'+section.num+' · '+section.label+'</div><div class="form-panel-sub">'+(section.id==='style'?'Ubah warna dan font sesuai brand Anda. Perubahan otomatis tersimpan.':'Isi konten untuk section ini. Perubahan otomatis tersimpan.')+'</div></div>';
+    
+    let currentGroup=null;
+    section.fields.forEach(f=>{
+      if(f.group&&f.group!==currentGroup){
+        currentGroup=f.group;
+        const gl=document.createElement('div');
+        gl.className='form-group-label';gl.textContent=currentGroup;
+        panel.appendChild(gl);
+      } else if(!f.group&&currentGroup){
+        currentGroup=null;
+      }
+      
+      const ff=document.createElement('div');ff.className='ff';
+      const label=document.createElement('label');label.textContent=f.label;ff.appendChild(label);
+      
+      if(f.type==='video'){
+        const container=document.createElement('div');
+        container.className='video-upload-input';
+        const mediaType=getPath(data,'style.mediaType');
+        if(mediaType==='upload') container.classList.add('show');
+        
+        const fileInput=document.createElement('input');
+        fileInput.type='file';fileInput.accept='video/mp4,video/webm,video/ogg';fileInput.dataset.path=f.path;
+        
+        const warning=document.createElement('div');
+        warning.className='upload-size-warning';
+        warning.textContent='⚠️ File video besar (>5MB) akan membuat HTML berat. Rekomendasi: gunakan YouTube untuk video panjang.';
+        
+        const thumbVal=getPath(data,'style.videoThumb')||'';
+        const thumbPreview=document.createElement('img');
+        thumbPreview.className='thumb-preview';
+        thumbPreview.style.display=thumbVal?'block':'none';
+        if(thumbVal) thumbPreview.src=thumbVal;
+        
+        fileInput.addEventListener('change',function(e){
+          const file=e.target.files[0];
+          if(file){
+            if(file.size>10*1024*1024){warning.classList.add('show');}else{warning.classList.remove('show');}
+            const reader=new FileReader();
+            reader.onload=function(ev){setPath(data,f.path,ev.target.result);schedulePreview();scheduleAutoSave();};
+            reader.readAsDataURL(file);
+          }
+        });
+        
+        const thumbInput=document.createElement('input');
+        thumbInput.type='file';thumbInput.accept='image/*';thumbInput.style.marginTop='0.25rem';thumbInput.dataset.path='style.videoThumb';
+        thumbInput.addEventListener('change',function(e){
+          const file=e.target.files[0];
+          if(file){
+            const reader=new FileReader();
+            reader.onload=function(ev){setPath(data,'style.videoThumb',ev.target.result);thumbPreview.src=ev.target.result;thumbPreview.style.display='block';schedulePreview();scheduleAutoSave();};
+            reader.readAsDataURL(file);
+          }
+        });
+        
+        container.appendChild(fileInput);container.appendChild(warning);container.appendChild(thumbPreview);container.appendChild(thumbInput);
+        ff.appendChild(container);
+      }else if(f.type==='image'){
+        const container=document.createElement('div');container.className='image-container';
+        const fileInput=document.createElement('input');fileInput.type='file';fileInput.accept='image/*';fileInput.dataset.path=f.path;fileInput.className='image-file-input';
+        const urlInput=document.createElement('input');urlInput.type='text';urlInput.placeholder='atau masukkan URL gambar';urlInput.dataset.path=f.path;urlInput.className='image-url-input';
+        const preview=document.createElement('img');preview.className='image-preview';preview.style.display='none';
+        const val=getPath(data,f.path)||{file:'',url:''};
+        
+        if(val.url){urlInput.value=val.url;preview.src=val.url;preview.style.display='block';}
+        if(val.file){preview.src=val.file;preview.style.display='block';}
+        
+        fileInput.addEventListener('change',function(e){
+          const file=e.target.files[0];
+          if(file){
+            const reader=new FileReader();
+            reader.onload=function(ev){
+              const dataURL=ev.target.result;
+              const obj=getPath(data,f.path)||{};
+              obj.file=dataURL;obj.url='';
+              setPath(data,f.path,obj);
+              preview.src=dataURL;preview.style.display='block';urlInput.value='';
+              schedulePreview();scheduleAutoSave();
+            };
+            reader.readAsDataURL(file);
+          }
+        });
+        
+        urlInput.addEventListener('input',function(e){
+          const url=e.target.value.trim();
+          const obj=getPath(data,f.path)||{};
+          obj.url=url;obj.file='';
+          setPath(data,f.path,obj);
+          if(url){preview.src=url;preview.style.display='block';}else{preview.style.display='none';}
+          schedulePreview();scheduleAutoSave();
+        });
+        
+        container.appendChild(fileInput);container.appendChild(urlInput);container.appendChild(preview);
+        ff.appendChild(container);
+      }else if(f.type==='color'){
+        const inp=document.createElement('input');inp.type='color';
+        const val=getPath(data,f.path)||'#000000';
+        inp.value=val;inp.dataset.path=f.path;
+        inp.addEventListener('input',function(e){setPath(data,e.target.dataset.path,e.target.value);schedulePreview();scheduleAutoSave();});
+        ff.appendChild(inp);
+      }else if(f.type==='font'){
+        const select=document.createElement('select');
+        const fontOptions=['Inter','Montserrat','Fraunces','IBM Plex Mono','Space Grotesk','Outfit','Georgia','Arial','Helvetica','sans-serif'];
+        const val=getPath(data,f.path)||'Inter';
+        fontOptions.forEach(font=>{const opt=document.createElement('option');opt.value=font;opt.textContent=font;if(font===val)opt.selected=true;select.appendChild(opt);});
+        select.dataset.path=f.path;
+        select.addEventListener('change',function(e){setPath(data,e.target.dataset.path,e.target.value);schedulePreview();scheduleAutoSave();});
+        ff.appendChild(select);
+      }else if(f.type==='select'){
+        const select=document.createElement('select');select.className='media-type';
+        const val=getPath(data,f.path)||'image';
+        const options={'image':'Hanya Gambar / Ilustrasi','youtube':'Video dari YouTube','upload':'Upload Video dari Komputer'};
+        Object.keys(options).forEach(key=>{const option=document.createElement('option');option.value=key;option.textContent=options[key];if(key===val)option.selected=true;select.appendChild(option);});
+        select.dataset.path=f.path;
+        select.addEventListener('change',function(e){
+          const newVal=e.target.value;
+          setPath(data,e.target.dataset.path,newVal);
+          const activeHeroPanel=document.querySelector('.form-panel.active[data-section="hero"]');
+          if(activeHeroPanel){
+            const youtubeField=activeHeroPanel.querySelector('.video-url-input');
+            const uploadField=activeHeroPanel.querySelector('.video-upload-input');
+            if(youtubeField) youtubeField.classList.toggle('show',newVal==='youtube');
+            if(uploadField) uploadField.classList.toggle('show',newVal==='upload');
+          }
+          schedulePreview();scheduleAutoSave();
+        });
+        ff.appendChild(select);
+      }else{
+        const val=getPath(data,f.path);
+        if(f.type==='textarea'){
+          const ta=document.createElement('textarea');
+          ta.rows=f.rows||3;ta.value=val||'';ta.dataset.path=f.path;
+          ta.addEventListener('input',function(e){setPath(data,e.target.dataset.path,e.target.value);schedulePreview();scheduleAutoSave();});
+          ff.appendChild(ta);
+        }else{
+          const inp=document.createElement('input');inp.type='text';inp.value=val||'';inp.dataset.path=f.path;
+          if(f.path==='style.videoUrl'){
+            inp.className='video-url-input';
+            const mediaType=getPath(data,'style.mediaType');
+            if(mediaType==='youtube') inp.classList.add('show');
+          }
+          inp.addEventListener('input',function(e){setPath(data,e.target.dataset.path,e.target.value);schedulePreview();scheduleAutoSave();});
+          ff.appendChild(inp);
+        }
+      }
+      panel.appendChild(ff);
+    });
+    
+    if(section.id==='style'){
+      const resetBtn=document.createElement('button');
+      resetBtn.className='gen-btn gen-btn--primary';
+      resetBtn.textContent='↻ Kembalikan Warna ke Normal';
+      resetBtn.style.marginTop='1.5rem';
+      resetBtn.addEventListener('click',function(){ window.resetStyleToTemplate(activeTemplate); });
+      panel.appendChild(resetBtn);
+    }
+    formEl.appendChild(panel);
+  });
+  
+  const heroPanel=document.querySelector('.form-panel[data-section="hero"]');
+  if(heroPanel){
+    const mediaType=getPath(data,'style.mediaType');
+    const youtubeField=heroPanel.querySelector('.video-url-input');
+    const uploadField=heroPanel.querySelector('.video-upload-input');
+    if(youtubeField) youtubeField.classList.toggle('show',mediaType==='youtube');
+    if(uploadField) uploadField.classList.toggle('show',mediaType==='upload');
+  }
+}
+
+function switchTab(id){
+  activeTab=id;
+  document.querySelectorAll('.gen-tab').forEach(t=>t.classList.toggle('active',t.dataset.section===id));
+  document.querySelectorAll('.form-panel').forEach(p=>p.classList.toggle('active',p.dataset.section===id));
+  document.querySelector('.gen-form').scrollTop=0;
+  if(id==='hero'){
+    const panel=document.querySelector('.form-panel.active[data-section="hero"]');
+    if(panel){
+      const mediaType=getPath(data,'style.mediaType');
+      const youtubeField=panel.querySelector('.video-url-input');
+      const uploadField=panel.querySelector('.video-upload-input');
+      if(youtubeField) youtubeField.classList.toggle('show',mediaType==='youtube');
+      if(uploadField) uploadField.classList.toggle('show',mediaType==='upload');
+    }
+  }
+}
+
+function getSvgPlaceholder(width, height, text) {
+  const safeText = (text || 'Image').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">
+    <rect width="100%" height="100%" fill="#2a3a34"/>
+    <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#b8a878" font-family="Inter, sans-serif" font-size="20px" font-weight="600">${safeText}</text>
+  </svg>`;
+  return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+}
+
+function generateHtml(d, tplKey) {
+  const compareRows = splitList(d.compare.rowsText).map(line => {
+    const parts = line.split('|').map(s => s.trim());
+    return { label: parts[0]||'', values: parts.slice(1,5) };
+  });
+  const yesItems = splitList(d.fit.yesText);
+  const noItems = splitList(d.fit.noText);
+  const logos = splitList(d.proof.logosText);
+  const badSteps = splitList(d.solution.badStepsText);
+  const goodSteps = splitList(d.solution.goodStepsText);
+  const featuredCompareCol = 2;
+  const featuredPricingPlan = 1;
+  const images = d.images || {};
+  const style = d.style || {};
+  const seo = d.seo || {};
+  const mediaType = style.mediaType || 'image';
+  const videoUrl = style.videoUrl || '';
+  const videoFile = style.videoFile || '';
+  const videoThumb = style.videoThumb || '';
+
+  function getImageSrc(key, width, height, textFallback) {
+    const img = images[key];
+    if (img) {
+      if (img.file) return img.file;
+      if (img.url) return img.url;
+    }
+    return getSvgPlaceholder(width, height, textFallback);
+  }
+
+  function hexToRgb(hex) {
+    const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
+    return result ? `${parseInt(result[1],16)},${parseInt(result[2],16)},${parseInt(result[3],16)}` : '0,0,0';
+  }
+
+  function adjustBrightness(hex, percent) {
+    const num = parseInt(hex.replace('#',''),16);
+    const amt = Math.round(2.55 * percent);
+    const R = Math.min(255, Math.max(0, (num >> 16) + amt));
+    const G = Math.min(255, Math.max(0, ((num >> 8) & 0x00FF) + amt));
+    const B = Math.min(255, Math.max(0, (num & 0x0000FF) + amt));
+    return `#${(0x1000000 + R * 0x10000 + G * 0x100 + B).toString(16).slice(1)}`;
+  }
+
+  function extractYouTubeId(url) {
+    if (!url) return null;
+    const patterns = [
+      /(?:youtube\.com\/watch\?v=)([^&]+)/,
+      /(?:youtu\.be\/)([^?]+)/,
+      /(?:youtube\.com\/embed\/)([^?]+)/
+    ];
+    for (const p of patterns) {
+      const match = url.match(p);
+      if (match) return match[1];
+    }
+    return null;
+  }
+
+  const videoId = extractYouTubeId(videoUrl);
+  const videoThumbUrl = videoId ? `https://img.youtube.com/vi/${videoId}/maxresdefault.jpg` : '';
+  const videoEmbedUrl = videoId ? `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0` : '';
+
+  const customStyle = `
+    body {
+      --bg: ${style.bg || '#0d1310'} !important;
+      --bg-rgb: ${hexToRgb(style.bg || '#0d1310')} !important;
+      --bg-mid: ${style.bgMid || '#1a2420'} !important;
+      --bg-mid-rgb: ${hexToRgb(style.bgMid || '#1a2420')} !important;
+      --bg-light: ${adjustBrightness(style.bgMid || '#1a2420', 20)} !important;
+      --text: ${style.text || '#f4f4f4'} !important;
+      --text-rgb: ${hexToRgb(style.text || '#f4f4f4')} !important;
+      --accent: ${style.accent || '#b8a878'} !important;
+      --accent-rgb: ${hexToRgb(style.accent || '#b8a878')} !important;
+      --headline-font: '${style.headlineFont || 'Montserrat'}', sans-serif !important;
+      --body-font: '${style.bodyFont || 'Inter'}', sans-serif !important;
+    }
+  `;
+
+  let heroMedia = '';
+  if (mediaType === 'youtube' && videoId) {
+    heroMedia = `
+      <div class="hero__video-wrap" onclick="openVideoModal()">
+        <img class="hero__video-thumb" src="${videoThumbUrl}" alt="Video thumbnail" loading="lazy">
+        <div class="hero__video-play">
+          <svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg>
+        </div>
+      </div>
+      <div class="hero__video-modal" id="videoModal">
+        <div class="backdrop" onclick="closeVideoModal()"></div>
+        <div class="frame">
+          <button class="close" onclick="closeVideoModal()">✕</button>
+          <iframe src="${videoEmbedUrl}" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+        </div>
+      </div>
+      <script>
+        function openVideoModal(){document.getElementById('videoModal').classList.add('show');document.body.style.overflow='hidden';}
+        function closeVideoModal(){document.getElementById('videoModal').classList.remove('show');document.body.style.overflow='';}
+        document.addEventListener('keydown',function(e){if(e.key==='Escape')closeVideoModal();});
+      <\/script>
+    `;
+  } else if (mediaType === 'upload' && videoFile) {
+    const thumbSrc = videoThumb || '';
+    heroMedia = `
+      <div class="hero__video-wrap">
+        <video id="heroVideo" src="${videoFile}" poster="${thumbSrc}" controls loop playsinline muted></video>
+      </div>
+    `;
+  } else if (d.hero.statNum && d.hero.meta1Label) {
+    heroMedia = `<div class="hero__panel"><div class="hero__panel-label">Indikator</div><div class="hero__stat">${esc(d.hero.statNum)}<span class="hero__stat-unit">${esc(d.hero.statUnit)}</span></div><div class="hero__stat-desc">${d.hero.statDesc}</div><div class="hero__panel-meta"><div class="hero__panel-meta-item">${esc(d.hero.meta1Label)}<strong>${esc(d.hero.meta1Num)}</strong></div><div class="hero__panel-meta-item">${esc(d.hero.meta2Label)}<strong>${esc(d.hero.meta2Num)}</strong></div></div></div>`;
+  } else {
+    heroMedia = '';
+  }
+
+  // CINEMATIC BACKGROUND VIDEO INJECTION (Aman & Tidak merusak grid)
+  let cinematicVideo = '';
+  if (d.hero.bgVideoUrl) {
+    cinematicVideo = `<video autoplay loop muted playsinline style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:0; opacity:0.25; pointer-events:none;"><source src="${esc(d.hero.bgVideoUrl)}" type="video/mp4"></video>`;
+  }
+
+  const footer = `
+    <footer class="footer">
+      <div class="footer__inner">
+        <div class="footer__brand">
+          <div class="footer__brand-name" data-short="${esc(d.brandShort)}">${esc(d.brand)}</div>
+          <p class="footer__brand-tagline">${esc(d.tagline)}</p>
+        </div>
+        <div class="footer__col">
+          <div class="footer__col-title">Produk/Layanan</div>
+          <ul><li>Katalog</li><li>Pemesanan</li><li>Testimoni</li></ul>
+        </div>
+        <div class="footer__col">
+          <div class="footer__col-title">Bantuan</div>
+          <ul><li>Cara Order</li><li>FAQ</li><li>Garansi</li></ul>
+        </div>
+        <div class="footer__col">
+          <div class="footer__col-title">Hubungi Kami</div>
+          <ul><li>WhatsApp</li><li>Instagram</li><li>Tiktok</li></ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>&copy; ${new Date().getFullYear()} ${esc(d.brand)}. Dibuat menggunakan Halaman Usaha.</span>
+        <span>Syarat & Ketentuan · Kebijakan Privasi</span>
+      </div>
+    </footer>
+  `;
+
+  // CLEAN HTML SECTIONS: Only render sections if data actually exists!
+  const sections = [
+    '<nav class="nav" id="nav"><a href="#" class="nav__logo"><span class="nav__logo-mark">'+esc(d.brandShort)+'</span><span>'+esc(d.brand)+'</span></a><div class="nav__links"><a href="#pain">Masalah</a><a href="#features">Keunggulan</a><a href="#pricing">Harga</a><a href="#faq">FAQ</a></div><button class="nav__cta" onclick="window.open(\''+esc(d.hero.cta1Url||'#')+'\', \'_blank\')">'+esc(d.hero.cta1)+'</button></nav>',
+    (d.hero.title ? '<section class="hero" id="hero">' + cinematicVideo + '<div class="hero__grid"><div class="hero__left">'+(d.hero.eyebrow?'<div class="eyebrow hero__eyebrow">'+d.hero.eyebrow+'</div>':'')+'<h1 class="hero__title">'+d.hero.title+'</h1>'+(d.hero.sub?'<p class="hero__sub">'+d.hero.sub+'</p>':'')+'<div class="hero__ctas"><button class="btn btn--primary" onclick="window.open(\''+esc(d.hero.cta1Url||'#')+'\', \'_blank\')">'+esc(d.hero.cta1)+' <span class="btn__arrow">&rarr;</span></button>'+(d.hero.cta2?'<button class="btn btn--ghost" onclick="window.open(\''+esc(d.hero.cta2Url||'#')+'\', \'_blank\')">'+esc(d.hero.cta2)+'</button>':'')+'</div></div>'+heroMedia+'</div></section>' : ''),
+    (d.pain.blocks.length && d.pain.blocks[0].title ? '<section class="section pain" id="pain"><div class="container">'+(d.pain.intro?'<div class="pain__intro"><div class="eyebrow">Mengapa Anda Butuh Ini?</div><h2 class="headline headline-enter">'+d.pain.intro+'</h2></div>':'')+'<div class="pain__pair">'+d.pain.blocks.filter(b=>b.title).map(b=>'<div class="pain__card"><div class="pain__card-num">'+esc(b.num)+'</div><h3 class="pain__card-title">'+esc(b.title)+'</h3><p class="pain__card-body">'+b.body+'</p><div class="pain__card-stat"><span class="pain__card-stat-num">'+esc(b.statNum)+'</span><span class="pain__card-stat-label">'+esc(b.statLabel)+'</span></div></div>').join('')+'</div></div></section>' : ''),
+    (badSteps.length || goodSteps.length ? '<section class="section solution" id="solution"><div class="container"><div class="solution__head"><div class="eyebrow">Solusi Pasti</div><h2 class="headline headline-enter">'+d.solution.intro+'</h2></div><div class="solution__grid"><div class="solution__col solution__col--bad"><div class="solution__col-label solution__col-label--bad">'+esc(d.solution.badLabel)+'</div><h3 class="solution__col-title">'+esc(d.solution.badTitle)+'</h3><ol class="solution__timeline">'+badSteps.map(s=>'<li>'+s+'</li>').join('')+'</ol></div><div class="solution__col solution__col--good"><div class="solution__col-label solution__col-label--good">'+esc(d.solution.goodLabel)+'</div><h3 class="solution__col-title">'+esc(d.solution.goodTitle)+'</h3><ol class="solution__timeline">'+goodSteps.map(s=>'<li>'+s+'</li>').join('')+'</ol></div></div></div></section>' : ''),
+    (d.proof.stats.length && d.proof.stats[0].num || logos.length ? '<section class="section proof" id="proof"><div class="container"><div class="proof__grid">'+d.proof.stats.filter(s=>s.num).map(s=>'<div class="proof__item"><div class="proof__num">'+esc(s.num)+(s.unit?'<span>'+esc(s.unit)+'</span>':'')+'</div><div class="proof__label">'+esc(s.label)+'</div></div>').join('')+'</div>'+(logos.length?'<div class="proof__logos">'+logos.map(l=>'<div class="proof__logo">'+esc(l)+'</div>').join('')+'</div>':'')+'</div></section>' : ''),
+    (d.features.items.length && d.features.items[0].title ? '<section class="section features" id="features"><div class="features__sticky-pair"><div class="features__left">'+(d.features.eyebrow?'<div class="eyebrow">'+esc(d.features.eyebrow)+'</div>':'')+'<h2 class="headline">'+d.features.headline+'</h2><p>'+d.features.body+'</p></div><div class="features__list">'+d.features.items.filter(f=>f.title).map((f,idx)=>{
+      const imgKey = 'feature'+(idx+1);
+      const src = getImageSrc(imgKey, 800, 500, f.img);
+      return '<a class="feat-item" href="#"><div class="feat-item__head"><span class="feat-item__num">'+esc(f.num)+'</span><h3 class="feat-item__title">'+esc(f.title)+'</h3></div><div class="feat-item__desc-wrap"><p class="feat-item__desc">'+f.desc+'</p><img class="feat-item__img" src="'+src+'" alt=""></div></a>';
+    }).join('')+'</div></div></section>' : ''),
+    (compareRows.length && d.compare.col0 ? '<section class="section compare" id="compare"><div class="container"><div class="compare__head"><div class="eyebrow">Perbandingan</div><h2 class="headline headline-enter">'+d.compare.intro+'</h2></div><div class="compare__table-wrap"><table class="compare__table"><thead><tr><th></th><th>'+esc(d.compare.col0)+'</th><th>'+esc(d.compare.col1)+'</th><th class="featured">'+esc(d.compare.col2)+'</th><th>'+esc(d.compare.col3)+'</th></tr></thead><tbody>'+compareRows.map(r=>'<tr><td>'+esc(r.label)+'</td>'+r.values.map((v,i)=>'<td class="'+(i===featuredCompareCol?'featured':'')+'">'+esc(v)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div></div></section>' : ''),
+    (d.urgency.text ? '<div class="urgency" id="urgency"><div class="urgency__inner"><div class="urgency__left"><span class="urgency__pulse"></span><span class="urgency__text">'+d.urgency.text+'</span></div><div class="urgency__progress"><div class="urgency__progress-fill"></div></div><button class="urgency__cta" onclick="window.open(\''+esc(d.urgency.ctaUrl||'#')+'\', \'_blank\')">'+esc(d.urgency.cta)+'</button></div></div>' : ''),
+    (d.pricing.plans.length && d.pricing.plans[0].name ? '<section class="section pricing" id="pricing"><div class="container"><div class="pricing__head"><div class="eyebrow">Investasi</div><h2 class="headline headline-enter">'+d.pricing.intro+'</h2></div><div class="pricing__grid">'+d.pricing.plans.filter(p=>p.name).map((p,i)=>'<div class="price-card'+(i===featuredPricingPlan?' price-card--featured':'')+'">'+(i===featuredPricingPlan?'<div class="price-card__badge">PILIHAN TERBAIK</div>':'')+'<div class="price-card__name">'+esc(p.name)+'</div><div class="price-card__target">'+esc(p.target)+'</div><div class="price-card__price">'+esc(p.price)+'</div><div class="price-card__price-period">'+esc(p.period)+'</div><ul class="price-card__list">'+splitList(p.featuresText).map(f=>'<li>'+f+'</li>').join('')+'</ul><button class="price-card__cta" onclick="window.open(\''+esc(p.ctaUrl||'#')+'\', \'_blank\')">'+esc(p.cta)+'</button></div>').join('')+'</div></div></section>' : ''),
+    (d.bonus.items.length && d.bonus.items[0].name ? '<section class="section bonus" id="bonus"><div class="container"><div class="bonus__head"><div class="eyebrow">Bonus Spesial</div><h2 class="headline headline-enter">'+d.bonus.intro+'</h2></div><div class="bonus__list">'+d.bonus.items.filter(b=>b.name).map(b=>'<div class="bonus-item"><div class="bonus-item__num">'+esc(b.num)+'</div><div><h3 class="bonus-item__name">'+esc(b.name)+'</h3><p class="bonus-item__desc">'+b.desc+'</p></div><div class="bonus-item__value"><small>Senilai</small>'+esc(b.value)+'</div></div>').join('')+'</div><div class="bonus__total"><div class="bonus__total-label">Total Keuntungan</div><div class="bonus__total-amount">'+esc(d.bonus.total)+'</div><div class="bonus__total-note">'+d.bonus.totalNote+'</div></div></div></section>' : ''),
+    (d.testimonials.items.length && d.testimonials.items[0].name ? '<section class="section testimonials" id="testimonials"><div class="container"><div class="testimonials__head">'+(d.testimonials.eyebrow?'<div class="eyebrow">'+esc(d.testimonials.eyebrow)+'</div>':'')+'<h2 class="headline headline-enter">'+d.testimonials.headline+'</h2></div><div class="testimonials__grid">'+d.testimonials.items.filter(t=>t.name).map((t,idx)=>{
+      const imgKey = 'testimonial'+(idx+1);
+      const src = getImageSrc(imgKey, 600, 750, t.img);
+      return '<div class="testimonial"><div><div class="testimonial__avatar"><img src="'+src+'" alt=""></div><div class="testimonial__meta"><div class="testimonial__name">'+esc(t.name)+'</div><div class="testimonial__role">'+esc(t.role)+'</div></div></div><div><p class="testimonial__quote">'+t.quote+'</p><p class="testimonial__detail">'+t.detail+'</p>'+(t.statNum?'<div class="testimonial__stat"><strong>'+esc(t.statNum)+'</strong><span>'+esc(t.statLabel)+'</span></div>':'')+'</div></div>';
+    }).join('')+'</div></div></section>' : ''),
+    (d.faq.items.length && d.faq.items[0].q ? '<section class="section faq" id="faq"><div class="faq__grid"><div class="faq__head">'+(d.faq.eyebrow?'<div class="eyebrow">'+esc(d.faq.eyebrow)+'</div>':'')+'<h2 class="headline">'+esc(d.faq.headline)+'</h2>'+(d.faq.sub?'<p>'+d.faq.sub+'</p>':'')+'</div><div class="faq__list">'+d.faq.items.filter(item=>item.q).map(item=>'<div class="faq-item"><button class="faq-item__q"><span>'+esc(item.q)+'</span><span class="faq-item__q-icon"></span></button><div class="faq-item__a"><div class="faq-item__a-inner">'+item.a+'</div></div></div>').join('')+'</div></div></section>' : ''),
+    (d.guarantee.title ? '<section class="section guarantee" id="guarantee"><div class="container container--narrow"><div class="guarantee__badge"><div><div class="guarantee__badge-text">'+esc(d.guarantee.badge)+'</div><div class="guarantee__badge-label">'+esc(d.guarantee.badgeLabel)+'</div></div></div>'+(d.guarantee.eyebrow?'<div class="eyebrow" style="margin-bottom:1.5rem;">'+esc(d.guarantee.eyebrow)+'</div>':'')+'<h2 class="guarantee__title">'+d.guarantee.title+'</h2><p class="guarantee__body">'+d.guarantee.body+'</p></div></section>' : ''),
+    (yesItems.length || noItems.length ? '<section class="section fit" id="fit"><div class="container"><div class="fit__head"><div class="eyebrow">Transparansi</div><h2 class="headline headline-enter">'+d.fit.intro+'</h2></div><div class="fit__grid"><div class="fit__col fit__col--yes"><div class="fit__col-label">'+esc(d.fit.yesLabel)+'</div><h3 class="fit__col-title">'+esc(d.fit.yesTitle)+'</h3><ul class="fit__list">'+yesItems.map(i=>'<li>'+i+'</li>').join('')+'</ul></div><div class="fit__col fit__col--no"><div class="fit__col-label">'+esc(d.fit.noLabel)+'</div><h3 class="fit__col-title">'+esc(d.fit.noTitle)+'</h3><ul class="fit__list">'+noItems.map(i=>'<li>'+i+'</li>').join('')+'</ul></div></div></div></section>' : ''),
+    (d.bridge.title ? '<section class="section bridge" id="bridge"><div class="bridge__inner">'+(d.bridge.eyebrow?'<div class="eyebrow bridge__eyebrow">'+esc(d.bridge.eyebrow)+'</div>':'')+'<h2 class="bridge__title">'+d.bridge.title+'</h2>'+(d.bridge.body?'<p class="bridge__body">'+d.bridge.body+'</p>':'')+'<div class="bridge__steps">'+d.bridge.steps.filter(s=>s.title).map(s=>'<div class="bridge__step"><div class="bridge__step-num">'+esc(s.num)+'</div><div class="bridge__step-title">'+esc(s.title)+'</div><div class="bridge__step-desc">'+s.desc+'</div></div>').join('')+'</div><button class="bridge__cta" onclick="window.open(\''+esc(d.bridge.ctaUrl||'#')+'\', \'_blank\')">'+esc(d.bridge.cta)+' <span>&rarr;</span></button>'+(d.bridge.note?'<div class="bridge__note">'+esc(d.bridge.note)+'</div>':'')+'</div></section>' : ''),
+    footer
+  ].join('\n');
+
+  const script = `(function(){var r=window.matchMedia('(prefers-reduced-motion: reduce)').matches;var t=window.matchMedia('(pointer: coarse)').matches;setTimeout(function(){document.getElementById('hero').classList.add('is-in');},120);setTimeout(function(){document.querySelectorAll('video[autoplay]').forEach(function(v){v.play().catch(function(){});});}, 500);var nav=document.getElementById('nav');var urg=document.getElementById('urgency');function onScroll(){var y=window.scrollY;if(y>50)nav.classList.add('scrolled');else nav.classList.remove('scrolled');var d=document.body.scrollHeight;var v=window.innerHeight;if(y>v*0.8&&y<d-v-700)urg.classList.add('show');else urg.classList.remove('show');}window.addEventListener('scroll',onScroll,{passive:true});onScroll();var o=new IntersectionObserver(function(e){e.forEach(function(en){if(en.isIntersecting){en.target.classList.add('is-in');o.unobserve(en.target);}});},{threshold:0.12,rootMargin:'0px 0px -8% 0px'});document.querySelectorAll('.section').forEach(function(s){o.observe(s);});document.querySelectorAll('.faq-item').forEach(function(it){var q=it.querySelector('.faq-item__q');q.addEventListener('click',function(){var w=it.classList.contains('is-open');document.querySelectorAll('.faq-item').forEach(function(i){i.classList.remove('is-open');});if(!w)it.classList.add('is-open');});});document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){var tg=document.querySelector(a.getAttribute('href'));if(tg){e.preventDefault();window.scrollTo({top:tg.getBoundingClientRect().top+window.scrollY-80,behavior:'smooth'});}});});if(t){document.querySelectorAll('.feat-item').forEach(function(it){it.addEventListener('click',function(e){e.preventDefault();document.querySelectorAll('.feat-item').forEach(function(i){if(i!==it)i.classList.remove('is-expanded');});it.classList.toggle('is-expanded');});});}})();`;
+
+  const css = baseCss + '\n' + (templateOverrides[tplKey] || '');
+  const fonts = templateFonts[tplKey] || templateFonts.forest;
+  const bodyClass = 'tpl-' + tplKey;
+
+  let seoMeta = '';
+  if (seo.title) seoMeta += `<title>${esc(seo.title)}</title>\n<meta property="og:title" content="${esc(seo.title)}">\n`;
+  else seoMeta += `<title>${esc(d.brand)} — ${esc(d.tagline)}</title>\n`;
+  
+  if (seo.description) seoMeta += `<meta name="description" content="${esc(seo.description)}">\n<meta property="og:description" content="${esc(seo.description)}">\n`;
+  
+  if (seo.image && (seo.image.url || seo.image.file)) {
+      seoMeta += `<meta property="og:image" content="${seo.image.url || seo.image.file}">\n`;
+  }
+  
+  const customScript = seo.trackingCode ? `${seo.trackingCode}\n` : '';
+
+  let fullHtml = '<!DOCTYPE html>\n<html lang="id">\n<head>\n<meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1.0">\n'+seoMeta+fonts+'\n<style>\n'+css+'\n'+customStyle+'\n</style>\n'+customScript+'</head>\n<body class="'+bodyClass+'">\n'+sections+'\n<script>\n'+script+'\n<\/script>\n</body>\n</html>';
+
+  const textToChange = d.style.textToChange || '';
+  const textColor = d.style.textColor || '#ff4444';
+  if (textToChange && textToChange.trim()) {
+    fullHtml = replaceTextWithColor(fullHtml, textToChange.trim(), textColor);
+  }
+
+  return fullHtml;
+}
+
+function schedulePreview(){
+  document.getElementById('pstat').textContent='Updating…';
+  if(previewTimer) clearTimeout(previewTimer);
+  previewTimer=setTimeout(updatePreview,300);
+}
+
+function updatePreview(){
+  const html=generateHtml(data,activeTemplate);
+  document.getElementById('previewFrame').srcdoc=html;
+  document.getElementById('htmlView').textContent=html;
+  document.getElementById('pstat').textContent='Ready · '+html.length.toLocaleString()+' chars';
+}
+
+function autoSave(){
+  try{
+    const saveData={version:'1.0',template:activeTemplate,data:data,timestamp:new Date().toISOString()};
+    localStorage.setItem('landingforge_autosave',JSON.stringify(saveData));
+    const pstat=document.getElementById('pstat');
+    pstat.textContent='💾 Tersimpan';pstat.classList.add('saved');
+    setTimeout(()=>{pstat.classList.remove('saved');pstat.textContent='Ready';},2000);
+  }catch(e){console.warn('Auto-save gagal:',e);}
+}
+
+function loadAutoSave(){
+  try{
+    const saved=localStorage.getItem('landingforge_autosave');
+    if(saved){
+      const project=JSON.parse(saved);
+      if(project.data&&project.template){
+        data=project.data;activeTemplate=project.template;
+        document.querySelectorAll('.gen-tpl').forEach(btn=>{btn.classList.toggle('active',btn.dataset.tpl===activeTemplate);});
+        return true;
+      }
+    }
+  }catch(e){console.warn('Load auto-save gagal:',e);}
+  return false;
+}
+
+function scheduleAutoSave(){
+  if(saveTimer) clearTimeout(saveTimer);
+  saveTimer=setTimeout(autoSave,500);
+}
+
+(function initAiGenerate(){
+  const aiBtn=document.getElementById('aiGenerateBtn');
+  const aiModal=document.getElementById('aiModal');
+  const aiClose=document.getElementById('aiClose');
+  const aiBackdrop=document.getElementById('aiBackdrop');
+  const aiCancel=document.getElementById('aiCancel');
+  const aiExec=document.getElementById('aiGenerateExec');
+  const aiStatus=document.getElementById('aiStatus');
+  
+  function openAiModal(){aiModal.classList.add('show');document.body.style.overflow='hidden';aiStatus.textContent='';aiStatus.style.color='';}
+  function closeAiModal(){aiModal.classList.remove('show');document.body.style.overflow='';}
+  
+  if(aiBtn)aiBtn.addEventListener('click',openAiModal);
+  if(aiClose)aiClose.addEventListener('click',closeAiModal);
+  if(aiBackdrop)aiBackdrop.addEventListener('click',closeAiModal);
+  if(aiCancel)aiCancel.addEventListener('click',closeAiModal);
+  
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&aiModal.classList.contains('show'))closeAiModal();});
+  
+  function updateDataAndForm(newData){
+    Object.keys(newData).forEach(key=>{
+      if(key==='hero'||key==='pain'||key==='solution'||key==='features'||key==='pricing'||key==='testimonials'||key==='faq'||key==='bridge'||key==='bonus'||key==='fit'||key==='proof'){
+        data[key]={...data[key],...newData[key]};
+      }else{
+        data[key]=newData[key];
+      }
+    });
+    buildForm();
+    if(newData.hero)switchTab('hero');
+    else if(newData.pain)switchTab('pain');
+    else if(newData.features)switchTab('features');
+    else if(newData.pricing)switchTab('pricing');
+    else if(newData.testimonials)switchTab('testimonials');
+    else if(newData.faq)switchTab('faq');
+    else if(newData.bridge)switchTab('bridge');
+    schedulePreview();scheduleAutoSave();
+  }
+  
+  async function generateContent(){
+    const desc=document.getElementById('aiProductDesc').value.trim();
+    const target=document.getElementById('aiTargetAudience').value.trim();
+    const tone=document.getElementById('aiTone').value;
+    const section=document.getElementById('aiSection').value;
+    const apiKey=document.getElementById('aiApiKey').value.trim();
+    if(!desc){aiStatus.textContent='⚠️ Tulis deskripsi produk/jasa terlebih dahulu.';aiStatus.style.color='#f59e0b';return;}
+    aiStatus.textContent='⏳ Copywriter AI sedang merangkai kata persuasif...';aiStatus.style.color='var(--muted)';aiExec.disabled=true;
+    let generated=null;
+    
+    if(apiKey&&(apiKey.startsWith('sk-') || apiKey.startsWith('gsk_'))){
+      try{
+        generated=await callAIProvider(apiKey,desc,target,tone,section);
+      }catch(err){
+        aiStatus.textContent='❌ Error: '+err.message;aiStatus.style.color='var(--danger)';aiExec.disabled=false;return;
+      }
+    }else{
+      generated=generateMockContent(desc,target,tone,section);
+    }
+    
+    if(generated){updateDataAndForm(generated);aiStatus.textContent='✅ Berhasil! Teks super lengkap sudah diperbarui.';aiStatus.style.color='var(--success)';setTimeout(closeAiModal,1500);}
+    else{aiStatus.textContent='❌ Gagal generate, coba lagi.';aiStatus.style.color='var(--danger)';}
+    aiExec.disabled=false;
+  }
+  
+  async function callAIProvider(apiKey,desc,target,tone,section){
+    const prompt=buildPrompt(desc,target,tone,section);
+    const isGroq = apiKey.startsWith('gsk_');
+    const endpoint = isGroq ? 'https://api.groq.com/openai/v1/chat/completions' : 'https://api.openai.com/v1/chat/completions';
+    const model = isGroq ? 'llama-3.3-70b-versatile' : 'gpt-3.5-turbo';
+
+    const response=await fetch(endpoint,{
+      method:'POST',
+      headers:{'Content-Type':'application/json','Authorization':'Bearer '+apiKey},
+      body:JSON.stringify({
+        model: model,
+        messages:[
+          {role:'system',content:'Anda adalah Senior Copywriter dan Pakar Sales Funnel dengan bayaran termahal di Indonesia. Tugas Anda menghasilkan teks landing page yang SANGAT LENGKAP, detail, mendalam, dan memiliki daya persuasif tingkat dewa untuk UMKM. Jangan gunakan kalimat pendek. Jabarkan hingga ke akar masalah dan emosi pembeli. Output HANYA format JSON murni.'},
+          {role:'user',content:prompt}
+        ],
+        temperature:0.8,max_tokens:4000
+      })
+    });
+    if(!response.ok){const err=await response.json();throw new Error(err.error?.message||'Gagal memanggil AI');}
+    const result=await response.json();
+    const content=result.choices[0].message.content;
+    try{return JSON.parse(content);}catch(e){const jsonMatch=content.match(/\{[\s\S]*\}/);if(jsonMatch)return JSON.parse(jsonMatch[0]);throw new Error('Format JSON AI rusak.');}
+  }
+
+  function buildPrompt(desc,target,tone,section){
+    let sectionInstruction='';
+    switch(section){
+      case'hero':sectionInstruction='Hasilkan field hero. Buat subjudul (sub) MINIMAL 3 KALIMAT PANJANG yang sangat persuasif, menyentuh emosi/masalah target, dan diakhiri dengan janji hasil yang kuat.';break;
+      case'pain':sectionInstruction='Hasilkan field pain. Pada bagian "body" tiap masalah, JABARKAN SEDALAM MUNGKIN rasa sakit/frustrasi pelanggan, minimal 4-5 kalimat panjang per masalah. Buat pembaca merasa "Ini saya banget!".';break;
+      case'solution':sectionInstruction='Hasilkan field solution. Jabarkan 5 langkah kerugian (tanpa produk) vs 5 langkah keuntungan (dengan produk Anda) SEDETAIL MUNGKIN. Ceritakan proses transformasi yang dramatis.';break;
+      case'features':sectionInstruction='Hasilkan field features. Tulis "desc" (deskripsi) setiap fitur dengan bahasa yang berfokus pada MANFAAT (Benefit). Jelaskan bagaimana fitur itu mengubah hidup pembeli secara detail.';break;
+      case'pricing':sectionInstruction='Hasilkan field pricing. Buat "featuresText" lengkap dan menggugah selera untuk tiap paket. Tulis "intro" yang meyakinkan bahwa harga ini sangat murah dibanding hasil yang didapat.';break;
+      case'testimonials':sectionInstruction='Hasilkan field testimonials. Buat bagian "detail" testimoni seperti cerita pendek menceritakan pengalaman pahit di masa lalu dan betapa luar biasanya perubahan setelah memakai produk ini. Minimal 3 kalimat cerita detail.';break;
+      case'faq':sectionInstruction='Hasilkan field faq. Buat jawaban "a" (answer) SANGAT LENGKAP, solutif, dan menghancurkan segala keraguan (handling objections) di benak pembeli.';break;
+      case'bridge':sectionInstruction='Hasilkan field bridge. Buat "body" dan "desc" yang menciptakan sensasi urgensi (FOMO) luar biasa. Desak audiens untuk segera bertindak dan tekan tombol beli.';break;
+      default:sectionInstruction='Hasilkan SEMUA field landing page. Tulis setiap penjelasan, deskripsi, subjudul, dan body dengan SANGAT LENGKAP, panjang, dan persuasif. Hindari kalimat pendek/padat. Buat storytelling emosional.';break;
+    }
+    return `Deskripsi jualan: ${desc}\nTarget pembeli: ${target}\nGaya tulisan: ${tone}\n\n${sectionInstruction}\n\nATURAN KRUSIAL:\n1. Tulis dengan SANGAT LENGKAP dan DETAIL. Jangan pelit kata-kata.\n2. Gunakan bahasa Indonesia yang luwes (bisa formal atau gaul tergantung tone).\n3. Format output: JSON murni (struktur sesuai landing page).`;
+  }
+  
+  function generateMockContent(desc,target,tone,section){
+    const fakeData=JSON.parse(JSON.stringify(sampleData));
+    fakeData.brand='Toko Juara';fakeData.brandShort='TJ';fakeData.tagline='Solusi andalan terbaik untuk '+target;
+    const generateAll=section==='all';
+    const descWords=desc.split(' ').slice(0,4).join(' ');
+    
+    if(generateAll||section==='hero'){
+      fakeData.hero.eyebrow='PILIHAN TEPAT UNTUK '+target.toUpperCase();
+      fakeData.hero.title='Kini Hadir Solusi <em>'+descWords+'</em> yang Bikin Hidup Lebih Mudah!';
+      fakeData.hero.sub='Berhenti membuang waktu dan tenaga Anda untuk hal yang tidak pasti. Kami merancang inovasi ini khusus untuk membantu '+target+' dalam mengatasi permasalahan sehari-hari dengan lebih cepat, super praktis, dan tentunya sangat hemat biaya. Buktikan sendiri perubahannya hari ini juga sebelum harga kembali normal!';
+      fakeData.hero.cta1='Pesan Sekarang Juga';fakeData.hero.cta2='Tanya Admin (WA)';
+    }
+    if(generateAll||section==='pain'){
+      fakeData.pain.intro='Pernahkah Anda merasakan rasa frustrasi dan lelah seperti ini setiap harinya?';
+      fakeData.pain.blocks[0].title='Capek & Habis Waktu';
+      fakeData.pain.blocks[0].body='Setiap hari Anda harus repot mengurus hal yang sama berulang-ulang tanpa henti. Waktu berharga yang seharusnya bisa dipakai untuk istirahat atau fokus berkumpul dengan keluarga malah habis tersita untuk urusan yang sangat ribet ini. Bikin stres!';
+      fakeData.pain.blocks[1].title='Sering Boncos / Rugi';
+      fakeData.pain.blocks[1].body='Sudah mengeluarkan banyak uang tapi hasilnya tidak pernah maksimal dan selalu mengecewakan. Seringkali terjebak membeli produk abal-abal yang cepat rusak, sehingga pada akhirnya Anda malah harus mengeluarkan biaya dobel untuk perbaikan.';
+    }
+    if(generateAll||section==='features'){
+      fakeData.features.headline='Inilah 6 alasan kuat mengapa Anda wajib beralih menggunakan produk kami sekarang juga.';
+      fakeData.features.body='Kami tidak pernah main-main dengan kualitas. Setiap detail produk dibuat dengan standar tertinggi di kelasnya untuk memastikan semua masalah Anda benar-benar tuntas sampai ke akarnya tanpa sisa.';
+      fakeData.features.items.forEach((item,idx)=>{
+        item.title='Keunggulan Premium '+(idx+1);
+        item.desc='Fitur canggih yang dirancang secara khusus untuk mempermudah dan mempercepat pekerjaan Anda hingga 3x lipat dari biasanya. Kini Anda tidak perlu lagi pusing memikirkan cara manual yang memakan waktu.';
+      });
+    }
+    return fakeData;
+  }
+  
+  aiExec.addEventListener('click',generateContent);
+  document.getElementById('aiProductDesc').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.ctrlKey)aiExec.click();});
+})();
+
+// ============================================================
+// IMPORT JSON (JALUR PINTAS) LOGIC
+// ============================================================
+(function initImportJson(){
+  const importBtn = document.getElementById('importJsonBtn');
+  const importModal = document.getElementById('importModal');
+  const importClose = document.getElementById('importClose');
+  const importBackdrop = document.getElementById('importBackdrop');
+  const importCancel = document.getElementById('importCancel');
+  const importExec = document.getElementById('importExec');
+  const importStatus = document.getElementById('importStatus');
+  const importText = document.getElementById('importJsonText');
+  const copyPromptBtn = document.getElementById('copyPromptBtn');
+
+  const masterPrompt = `Bertindaklah sebagai Copywriter Kelas Dunia dan Ahli Landing Page. 
+Buatkan saya konten landing page untuk produk/jasa: [ KETIK NAMA PRODUK/JASA ANDA DI SINI ].
+
+Tugas Anda adalah membuat copywriting yang SANGAT PERSUASIF, menonjolkan rasa sakit (pain), solusi, fitur, dan penawaran tak tertolak.
+
+ATURAN MUTLAK (WAJIB DIPATUHI):
+1. Output HANYA boleh berupa kode JSON murni.
+2. JANGAN sertakan teks pembuka atau penutup.
+3. JANGAN bungkus kode dengan markdown seperti \`\`\`json atau \`\`\`. Mulai langsung dengan karakter { dan akhiri dengan }.
+4. Gunakan template struktur JSON persis seperti di bawah ini. Isi semua value string "" dengan copywriting Anda yang lengkap, panjang, dan menjual. Dilarang mengubah nama Key yang sudah ada.
+
+{
+  "version": "1.0",
+  "template": "vibrant",
+  "data": {
+    "brand": "NAMA BRAND",
+    "brandShort": "SINGKATAN BRAND",
+    "tagline": "Slogan singkat",
+    "hero": {
+      "eyebrow": "Teks kecil di atas judul utama",
+      "title": "Judul Utama Yang Sangat Provokatif",
+      "sub": "Subjudul panjang yang menjelaskan manfaat.",
+      "cta1": "Tombol Utama",
+      "cta2": "Tombol Kedua",
+      "statNum": "Angka Statistik",
+      "statUnit": "Unit",
+      "statDesc": "Penjelasan statistik",
+      "meta1Num": "Rating/Angka",
+      "meta1Label": "Keterangan Rating",
+      "meta2Num": "Persentase/Angka",
+      "meta2Label": "Keterangan"
+    },
+    "pain": {
+      "intro": "Pertanyaan pancingan tentang masalah",
+      "blocks": [
+        {"num": "01", "title": "Masalah Pertama", "body": "Penjabaran rasa frustrasi", "statNum": "Angka", "statLabel": "Fakta masalah"},
+        {"num": "02", "title": "Masalah Kedua", "body": "Penjabaran masalah kedua", "statNum": "Angka", "statLabel": "Fakta masalah"}
+      ]
+    },
+    "solution": {
+      "intro": "Kalimat pengantar solusi",
+      "badLabel": "Skenario Buruk",
+      "badTitle": "Nasib tanpa produk ini",
+      "badStepsText": "Daftar kerugian 1\\nDaftar kerugian 2\\nDaftar kerugian 3",
+      "goodLabel": "Skenario Baik",
+      "goodTitle": "Kehidupan indah setelah pakai",
+      "goodStepsText": "Daftar keuntungan 1\\nDaftar keuntungan 2\\nDaftar keuntungan 3"
+    },
+    "proof": {
+      "stats": [
+        {"num": "Angka", "unit": "Unit", "label": "Keterangan"}
+      ],
+      "logosText": "Daftar nama klien\\nSatu per baris\\nMinimal 4 baris"
+    },
+    "features": {
+      "eyebrow": "FITUR UNGGULAN",
+      "headline": "Judul kehebatan produk",
+      "body": "Penjelasan singkat",
+      "items": [
+        {"num": "01", "title": "Fitur 1", "desc": "Penjelasan manfaat fitur 1", "img": "keyword-1"}
+      ]
+    },
+    "compare": {
+      "intro": "Tabel Perbandingan",
+      "col0": "Kriteria",
+      "col1": "Kompetitor",
+      "col2": "Produk Kami",
+      "col3": "Cara Tradisional",
+      "rowsText": "Kualitas|Biasa|Premium|Buruk\\nHarga|Mahal|Terjangkau|Buang Uang"
+    },
+    "urgency": {
+      "text": "Promo spesial ini berakhir HARI INI!",
+      "cta": "Ambil Promo"
+    },
+    "pricing": {
+      "intro": "Pilihan Paket",
+      "plans": [
+        {"name": "Paket Rekomendasi", "target": "Paling Laris", "price": "Harga", "period": "Keterangan", "featuresText": "Keuntungan 1\\nKeuntungan 2", "cta": "Pilih Paket"}
+      ]
+    },
+    "bonus": {
+      "intro": "Beli hari ini dapat bonus:",
+      "items": [
+        {"num": "01", "name": "Bonus 1", "desc": "Deskripsi", "value": "Nilai"}
+      ],
+      "total": "Total Nilai",
+      "totalNote": "GRATIS hari ini."
+    },
+    "testimonials": {
+      "eyebrow": "KATA MEREKA",
+      "headline": "Bukti Nyata",
+      "items": [
+        {"name": "Nama 1", "role": "Profesi", "img": "foto-orang-senyum", "quote": "Kutipan pujian", "detail": "Cerita detail", "statNum": "Angka", "statLabel": "Hasil"}
+      ]
+    },
+    "faq": {
+      "eyebrow": "TANYA JAWAB",
+      "headline": "Pertanyaan Umum",
+      "sub": "Masih ragu?",
+      "items": [
+        {"q": "Pertanyaan 1?", "a": "Jawaban 1."}
+      ]
+    },
+    "guarantee": {
+      "badge": "100%",
+      "badgeLabel": "GARANSI",
+      "eyebrow": "JAMINAN KAMI",
+      "title": "Garansi Uang Kembali",
+      "body": "Penjelasan garansi."
+    },
+    "fit": {
+      "intro": "Siapa yang wajib punya?",
+      "yesLabel": "Cocok Untuk",
+      "yesTitle": "Beli jika Anda:",
+      "yesText": "Kondisi orang pertama",
+      "noLabel": "Tidak Cocok Untuk",
+      "noTitle": "Jangan beli jika:",
+      "noText": "Kondisi penolakan"
+    },
+    "bridge": {
+      "eyebrow": "PESAN SEKARANG",
+      "title": "Jangan Tunda",
+      "body": "Mendesak pembeli bertindak.",
+      "steps": [
+        {"num": "1", "title": "Pesan", "desc": "Klik tombol."}
+      ],
+      "cta": "Beli Sekarang",
+      "note": "Aksi Cepat!"
+    },
+    "images": {},
+    "style": {
+      "accent": "#ff6b6b", "bg": "#ffffff", "bgMid": "#f5f5f5", "text": "#000000", "headlineFont": "Inter", "bodyFont": "Inter", "mediaType": "image"
+    },
+    "seo": {
+      "title": "Judul Web", "description": "Deskripsi", "trackingCode": ""
+    }
+  }
+}`;
+
+  if(copyPromptBtn) {
+    copyPromptBtn.addEventListener('click', () => {
+      const ta = document.createElement('textarea');
+      ta.value = masterPrompt;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+
+      const originalText = copyPromptBtn.textContent;
+      copyPromptBtn.textContent = '✅ Mantra Berhasil Di-Copy!';
+      copyPromptBtn.style.backgroundColor = 'var(--success)';
+      copyPromptBtn.style.color = '#fff';
+      copyPromptBtn.style.borderColor = 'var(--success)';
+      
+      setTimeout(() => {
+        copyPromptBtn.textContent = originalText;
+        copyPromptBtn.style.backgroundColor = 'rgba(139,92,246,0.05)';
+        copyPromptBtn.style.color = 'var(--accent)';
+        copyPromptBtn.style.borderColor = 'var(--accent)';
+      }, 2500);
+    });
+  }
+
+  function closeImportModal() { 
+    importModal.classList.remove('show'); 
+    importText.value = ''; 
+    importStatus.textContent = ''; 
+    document.body.style.overflow = '';
+  }
+  
+  importBtn.addEventListener('click', () => { 
+    importModal.classList.add('show'); 
+    document.body.style.overflow = 'hidden'; 
+  });
+  importClose.addEventListener('click', closeImportModal);
+  importBackdrop.addEventListener('click', closeImportModal);
+  importCancel.addEventListener('click', closeImportModal);
+
+  importExec.addEventListener('click', () => {
+    try {
+      importStatus.textContent = "⏳ Memproses kode Anda...";
+      importStatus.style.color = "var(--muted)";
+      let rawText = importText.value.trim();
+      if(!rawText) throw new Error("Kotak masih kosong! Paste kode dari ChatGPT dulu.");
+      
+      // Bersihkan kalau user gak sengaja ngopi markdown ```json dari AI
+      rawText = rawText.replace(/^```json/i, '').replace(/```$/i, '').trim();
+      
+      const project = JSON.parse(rawText);
+      if(project.data && project.template) {
+        data = project.data;
+        activeTemplate = project.template;
+        document.querySelectorAll('.gen-tpl').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.tpl === activeTemplate);
+        });
+        
+        buildForm();
+        
+        // Memastikan warna custom AI dipanggil ulang di UI Editor
+        const panelStyle = document.querySelector('.form-panel[data-section="style"]');
+        if(panelStyle) {
+           const inputs = panelStyle.querySelectorAll('input[type="color"], select, input[type="text"]');
+           inputs.forEach(el => {
+              const path = el.dataset.path;
+              if(path) {
+                 const val = getPath(data, path);
+                 if(val !== undefined) el.value = val;
+              }
+           });
+        }
+        
+        schedulePreview();
+        scheduleAutoSave();
+        
+        importStatus.textContent = "✅ Berhasil! Menyulap website...";
+        importStatus.style.color = "var(--success)";
+        setTimeout(closeImportModal, 1500);
+      } else {
+        throw new Error("Format kurang lengkap. Pastikan JSON dibungkus dalam key 'data' dan 'template'.");
+      }
+    } catch(err) {
+      importStatus.textContent = "❌ Gagal: " + err.message;
+      importStatus.style.color = "var(--danger)";
+    }
+  });
+})();
+
+document.querySelectorAll('.gen-ptab').forEach(tab=>{
+  tab.addEventListener('click',()=>{
+    document.querySelectorAll('.gen-ptab').forEach(t=>t.classList.remove('active'));
+    tab.classList.add('active');
+    const mode=tab.dataset.ptab;
+    document.getElementById('previewFrame').style.display=mode==='preview'?'block':'none';
+    document.getElementById('htmlView').style.display=mode==='html'?'block':'none';
+  });
+});
+
+document.querySelectorAll('.gen-tpl').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.gen-tpl').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    activeTemplate=btn.dataset.tpl;
+    window.resetStyleToTemplate(activeTemplate);
+  });
+});
+
+document.getElementById('saveProject').addEventListener('click',()=>{
+  const project={version:'1.0',template:activeTemplate,data:data,timestamp:new Date().toISOString()};
+  const blob=new Blob([JSON.stringify(project,null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');a.href=url;a.download='halamanusaha-'+Date.now()+'.json';
+  document.body.appendChild(a);a.click();document.body.removeChild(a);URL.revokeObjectURL(url);
+});
+
+document.getElementById('loadProject').addEventListener('click',()=>{
+  const input=document.createElement('input');input.type='file';input.accept='.json';
+  input.onchange=(e)=>{
+    const file=e.target.files[0];if(!file)return;
+    const reader=new FileReader();
+    reader.onload=(ev)=>{
+      try{
+        const project=JSON.parse(ev.target.result);
+        if(project.data&&project.template){
+          data=project.data;activeTemplate=project.template;
+          document.querySelectorAll('.gen-tpl').forEach(btn=>{btn.classList.toggle('active',btn.dataset.tpl===activeTemplate);});
+          buildForm();
+          
+          const panelStyle = document.querySelector('.form-panel[data-section="style"]');
+          if(panelStyle) {
+             const inputs = panelStyle.querySelectorAll('input[type="color"], select, input[type="text"]');
+             inputs.forEach(el => {
+                const path = el.dataset.path;
+                if(path) {
+                   const val = getPath(data, path);
+                   if(val !== undefined) el.value = val;
+                }
+             });
+          }
+          
+          schedulePreview();
+          alert('✅ Project berhasil dimuat!');
+        }else alert('❌ File tidak valid.');
+      }catch(err){alert('❌ Gagal membaca file: '+err.message);}
+    };
+    reader.readAsText(file);
+  };
+  input.click();
+});
+
+document.getElementById('loadSample').addEventListener('click',()=>{
+  if(confirm('Data saat ini akan tertimpa dengan data contoh. Lanjutkan?')){
+    data=JSON.parse(JSON.stringify(sampleData));
+    buildForm();window.resetStyleToTemplate(activeTemplate);
+  }
+});
+
+document.getElementById('resetForm').addEventListener('click',()=>{
+  if(confirm('Kosongkan semua isian form? Perubahan tidak bisa di-undo.')){
+    data=JSON.parse(JSON.stringify(emptyData));
+    buildForm();window.resetStyleToTemplate(activeTemplate);
+  }
+});
+
+document.getElementById('downloadHtml').addEventListener('click', async ()=>{
+  const btn = document.getElementById('downloadHtml');
+  const originalText = btn.textContent;
+  btn.textContent = '⏳ Memproses ZIP...';
+  btn.disabled = true;
+
+  try {
+    const zip = new JSZip();
+    const assetsFolder = zip.folder("assets");
+    
+    let exportData = JSON.parse(JSON.stringify(data));
+    let assetIndex = 1;
+
+    function processBase64(base64Str, prefix) {
+      if(!base64Str || !base64Str.startsWith('data:')) return base64Str;
+      const match = base64Str.match(/^data:([a-zA-Z0-9]+\/[a-zA-Z0-9-.+]+);base64,(.+)$/);
+      if(!match) return base64Str;
+      
+      const mimeType = match[1];
+      const base64Data = match[2];
+      
+      let ext = 'jpg';
+      if(mimeType.includes('png')) ext = 'png';
+      else if(mimeType.includes('gif')) ext = 'gif';
+      else if(mimeType.includes('webp')) ext = 'webp';
+      else if(mimeType.includes('svg')) ext = 'svg';
+      else if(mimeType.includes('mp4')) ext = 'mp4';
+      else if(mimeType.includes('webm')) ext = 'webm';
+      else if(mimeType.includes('ogg')) ext = 'ogg';
+
+      const filename = `${prefix}_${assetIndex++}.${ext}`;
+      assetsFolder.file(filename, base64Data, {base64: true});
+      return `./assets/${filename}`; 
+    }
+
+    if(exportData.images) {
+      for (const key in exportData.images) {
+        if (exportData.images[key].file && !exportData.images[key].file.includes('<svg')) {
+          exportData.images[key].file = processBase64(exportData.images[key].file, 'img');
+        }
+      }
+    }
+    
+    if(exportData.seo && exportData.seo.image && exportData.seo.image.file) {
+      exportData.seo.image.file = processBase64(exportData.seo.image.file, 'seo');
+    }
+
+    if(exportData.style.videoFile) {
+      exportData.style.videoFile = processBase64(exportData.style.videoFile, 'vid');
+    }
+    if(exportData.style.videoThumb) {
+      exportData.style.videoThumb = processBase64(exportData.style.videoThumb, 'thumb');
+    }
+
+    const htmlContent = generateHtml(exportData, activeTemplate);
+    zip.file("index.html", htmlContent);
+
+    const content = await zip.generateAsync({type:"blob"});
+    const url = URL.createObjectURL(content);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `halamanusaha_${activeTemplate}_${Date.now()}.zip`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    
+  } catch (err) {
+    alert('❌ Gagal membuat file ZIP: ' + err.message);
+  } finally {
+    btn.textContent = originalText;
+    btn.disabled = false;
+  }
+});
+
+// ============================================================
+// ONBOARDING TOUR (UMKM GUIDE)
+// ============================================================
+(function initOnboarding(){
+  const steps = [
+    {title:'👋 Halo Pejuang UMKM!', desc:'Selamat datang di Halaman Usaha. Mari buat halaman jualan (Landing Page) profesional untuk produk Anda tanpa perlu bayar jasa desainer yang mahal. Siap?', target:null, pos:'center'},
+    {title:'1. Tulis Otomatis Pakai AI 🤖', desc:'Bingung merangkai kata promosi? Tenang! Klik tombol ini, masukkan nama produk Anda, dan Asisten AI akan merangkaikan kata-kata jualan yang memikat pembeli seketika.', target:'#aiGenerateBtn', pos:'bottom'},
+    {title:'2. Jalur Pintas Kode AI 📥', desc:'Punya kode JSON dari ChatGPT? Paste langsung di sini, dan sistem kami akan menyulapnya menjadi website utuh dalam 1 detik tanpa perlu simpan di Notepad!', target:'#importJsonBtn', pos:'bottom'},
+    {title:'3. Pilih Gaya Toko 🎨', desc:'Di sini ada 6 desain eksklusif kelas atas. Klik salah satunya untuk langsung mengganti "seragam" halaman jualan Anda. Silakan dicoba!', target:'#tplPicker', pos:'bottom'},
+    {title:'4. Masukkan Data Bisnis 📝', desc:'Gunakan deretan menu ini untuk mengatur isi website Anda secara manual. Mulai dari Nama Brand, Harga Coret, Testimoni Pelanggan, hingga Foto Produk.', target:'#tabs', pos:'right'},
+    {title:'5. Pantau Hasil Langsung 📱', desc:'Semua yang Anda ketik atau hasilkan dari AI akan langsung terwujud menjadi website di area ini. Pastikan tampilannya sudah cantik dan menggoda ya!', target:'#previewArea', pos:'left'},
+    {title:'6. Siap Jualan Online! 🚀', desc:'Kalau sudah puas, klik tombol Export. Anda akan mendapatkan file website (.zip) yang bersih dan ringan, siap di-upload ke Hosting/Domain Anda.', target:'#downloadHtml', pos:'bottom'}
+  ];
+  
+  let currentStep = 0, isActive = false;
+  const overlay = document.createElement('div');
+  overlay.className = 'onboarding-overlay';
+  overlay.innerHTML = '<div class="onboarding-backdrop"></div><div class="onboarding-highlight"></div>';
+  document.body.appendChild(overlay);
+  
+  const tooltip = document.createElement('div');
+  tooltip.className = 'onboarding-tooltip';
+  document.body.appendChild(tooltip);
+  
+  const highlight = overlay.querySelector('.onboarding-highlight');
+  const triggerBtn = document.getElementById('onboardingTrigger');
+  
+  function renderStep(idx) {
+    if(!steps[idx]) return closeTour();
+    const step = steps[idx];
+    
+    tooltip.innerHTML = `
+      <div class="step-indicator">Langkah <span>${idx+1}</span> dari ${steps.length}</div>
+      <h3>${step.title}</h3>
+      <p>${step.desc}</p>
+      <div class="actions">
+        <button id="obSkip" style="border:none; color:var(--muted)">Lewati</button>
+        ${idx > 0 ? '<button id="obPrev">Mundur</button>' : ''}
+        <button id="obNext" class="primary">${idx === steps.length-1 ? 'Selesai & Mulai' : 'Lanjut'}</button>
+      </div>
+    `;
+    
+    document.getElementById('obSkip').onclick = closeTour;
+    if(idx > 0) document.getElementById('obPrev').onclick = () => { currentStep--; renderStep(currentStep); };
+    document.getElementById('obNext').onclick = () => { currentStep++; renderStep(currentStep); };
+
+    // Positioning
+    const targetEl = step.target ? document.querySelector(step.target) : null;
+    if(targetEl) {
+      const rect = targetEl.getBoundingClientRect();
+      highlight.style.display = 'block';
+      highlight.style.top = (rect.top - 6) + 'px';
+      highlight.style.left = (rect.left - 6) + 'px';
+      highlight.style.width = (rect.width + 12) + 'px';
+      highlight.style.height = (rect.height + 12) + 'px';
+      
+      let tTop = rect.top, tLeft = rect.left;
+      const tWidth = 360;
+      if(step.pos === 'bottom') { tTop = rect.bottom + 16; tLeft = rect.left + (rect.width/2) - (tWidth/2); }
+      else if(step.pos === 'right') { tTop = rect.top + (rect.height/2) - 100; tLeft = rect.right + 16; }
+      else if(step.pos === 'left') { tTop = rect.top + (rect.height/2) - 100; tLeft = rect.left - tWidth - 16; }
+      
+      if(tLeft + tWidth > window.innerWidth - 20) tLeft = window.innerWidth - tWidth - 20;
+      if(tLeft < 20) tLeft = 20;
+      if(tTop + 200 > window.innerHeight - 20) tTop = window.innerHeight - 220;
+      if(tTop < 20) tTop = 20;
+      
+      tooltip.style.top = tTop + 'px';
+      tooltip.style.left = tLeft + 'px';
+    } else {
+      highlight.style.display = 'none';
+      tooltip.style.top = (window.innerHeight/2 - 120) + 'px';
+      tooltip.style.left = (window.innerWidth/2 - 180) + 'px';
+    }
+  }
+  
+  function openTour() {
+    isActive = true; currentStep = 0;
+    overlay.classList.add('show');
+    tooltip.classList.add('show');
+    renderStep(0);
+  }
+  
+  function closeTour() {
+    isActive = false;
+    overlay.classList.remove('show');
+    tooltip.classList.remove('show');
+    localStorage.setItem('landingforge_onboarding_done', 'yes');
+  }
+  
+  triggerBtn.onclick = openTour;
+  if(!localStorage.getItem('landingforge_onboarding_done')) {
+    setTimeout(openTour, 1000);
+  }
+})();
+
+// START EXECUTION
+function toggleTheme() {
+  const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+  document.documentElement.setAttribute('data-theme', isLight ? '' : 'light');
+  document.getElementById('themeBtn').textContent = isLight ? '🌙' : '☀️';
+  localStorage.setItem('halamanusaha_theme', isLight ? '' : 'light');
+}
+
+const savedTheme = localStorage.getItem('halamanusaha_theme');
+if(savedTheme === 'light') {
+  document.documentElement.setAttribute('data-theme', 'light');
+  document.getElementById('themeBtn').textContent = '☀️';
+}
+
+const hasAutoSave=loadAutoSave();
+if(hasAutoSave){
+  buildForm();
+  
+  const panelStyle = document.querySelector('.form-panel[data-section="style"]');
+  if(panelStyle) {
+     const inputs = panelStyle.querySelectorAll('input[type="color"], select, input[type="text"]');
+     inputs.forEach(el => {
+        const path = el.dataset.path;
+        if(path) {
+           const val = getPath(data, path);
+           if(val !== undefined) el.value = val;
+        }
+     });
+  }
+  
+  schedulePreview();
+}else{
+  buildForm();
+  window.resetStyleToTemplate(activeTemplate);
+}
+
+</script>
+</body>
+</html>
